@@ -65,6 +65,9 @@ int main()
         return 1;
     }
 
+    pthread_join(waiter, NULL);
+    pthread_join(waker, NULL);
+
     return 0;
 }
 

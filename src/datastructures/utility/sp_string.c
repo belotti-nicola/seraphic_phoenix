@@ -279,9 +279,7 @@ bool spss_nappend_cstr(sp_string_t *dst, const char *src, size_t len)
         char *target = dst->heap_string.heap + dst_size ;
         strncpy( target,src,len );
 
-        target[ new_size ] = '\0';
-
-        dst->size = new_size | SP_STRING_HEAP_FLAG;
+        spss_set_length(dst,new_size);
 
         return true;
     }

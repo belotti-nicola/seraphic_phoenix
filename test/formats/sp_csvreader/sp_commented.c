@@ -69,5 +69,7 @@ int main()
         return 1;
     }
 
+    sp_csvreader_close(&csvReader);
+
     return 0;
 }

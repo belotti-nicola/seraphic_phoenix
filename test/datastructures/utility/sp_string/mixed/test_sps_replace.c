@@ -143,7 +143,12 @@ int main()
         {
 
         }
+
+        free(ptr);
+        free(original);
     }
+
+    sp_csvreader_close(&reader);
 
     TEST_INFO("Test success!");
     return 0;

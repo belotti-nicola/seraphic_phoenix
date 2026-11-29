@@ -171,6 +171,8 @@ int main()
 
         do_while_i++;
 
+        free(current->buf);
+
         current = test_cases_next(&tests);
     }
     while ( current != NULL);

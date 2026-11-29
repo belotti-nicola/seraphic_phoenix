@@ -66,6 +66,9 @@ bool load_test_from_csv(sp_csvreader_t*reader, data_t *test)
 
     test->recipe.entries = recipe_len;
 
+    char *tmp = reader->records[recipe_len * 2 + 1];
+    strcpy(test->string,tmp);
+
     return true;
 }
 
@@ -150,7 +153,9 @@ int main()
             TEST_ERROR("Error running test at iteration %ld.",iteration);
             return 1;
         }
-    }   
+    }
+    
+    sp_csvreader_close(&reader);
 
     return 0;
 }

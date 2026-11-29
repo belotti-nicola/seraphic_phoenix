@@ -38,6 +38,12 @@ void *producers_function(void *arg)
     sp_mpsc_streambuffer *sb = (sp_mpsc_streambuffer *)arg;
 
     uint8_t buff[MESSAGES_LEN] = {0};
+    for ( int i = 0 ; i < MESSAGES_LEN ; i++ )
+    {
+        buff[ i ] = 'a';
+    }
+
+
     for (int i = 0; i< MESSAGES ; i++)
     {
         push_exit_code = sp_mpsc_sb_push(sb,buff,MESSAGES_LEN);

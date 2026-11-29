@@ -37,19 +37,19 @@ bool sp_mpsc_sb_push(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size)
     size_t max_size = sb->buffer->buffer_size;
     if (max_size == 0 || buff_size > max_size) return false;
 
-    uint64_t producers_i,consumer_i,current_size;
+    uint64_t producers_i,consumer_i;
 
-    size_t desired_i,desired_c;
+    size_t desired_i;
 
     // ====================================
     // ======== RESERVATION LOOP ==========
     // ====================================
-    do
+    while (true)
     {
         producers_i = atomic_load(&sb->producers_index);
         consumer_i  = atomic_load(&sb->consumer_index);
 
-        if ( internal_compute_current_size(sb,consumer_i, producers_i) + buff_size > max_size )
+        if ( internal_compute_current_size(sb, consumer_i, producers_i) + buff_size > max_size )
         {           
             futex_t expected_futex = atomic_load(&sb->futex_full);
            
@@ -66,8 +66,12 @@ bool sp_mpsc_sb_push(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size)
 
         desired_i = producers_i + buff_size;
 
-    } while ( atomic_compare_exchange_strong( &sb->producers_index, &producers_i, desired_i ) == false ) ;    
-    
+        if ( atomic_compare_exchange_strong(&sb->producers_index, &producers_i, desired_i) )
+        {
+            break;
+        }
+    }
+
     // ====================================
     // ======== COPY INSTRUCTION ==========
     // ====================================

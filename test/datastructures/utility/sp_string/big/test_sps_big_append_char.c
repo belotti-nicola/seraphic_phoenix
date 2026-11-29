@@ -61,5 +61,7 @@ int main()
         return 1;
     } 
 
+    spss_destroy(&string);
+
     return 0;
 }
