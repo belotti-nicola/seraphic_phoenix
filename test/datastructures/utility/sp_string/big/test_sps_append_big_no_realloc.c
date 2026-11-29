@@ -9,12 +9,12 @@
 
 int main()
 {
-    char big_buffer[BIG_STRING_SIZE] = {0};
-    for ( int i = 0 ; i < BIG_STRING_SIZE ; i ++ )
+    char big_buffer[BIG_STRING_SIZE+1] = {0};
+    for ( int i = 0 ; i < BIG_STRING_SIZE+1 ; i ++ )
     {
         big_buffer[ i ] = 'a';
     }
-    big_buffer[ BIG_STRING_SIZE - 1 ] = '\0';
+    big_buffer[ BIG_STRING_SIZE ] = '\0';
 
     sp_string_t string = spss_create(big_buffer);
 
@@ -24,21 +24,19 @@ int main()
         return 1;
     }
 
-    size_t computed_size = spss_capacity(&string);
-    size_t expected_size = ( BIG_STRING_SIZE - 1 ) * 2;
-
-    if ( computed_size != expected_size )
+    size_t computed_cap = spss_capacity(&string);
+    size_t expected_cap = BIG_STRING_SIZE + BIG_STRING_SIZE / 2 - 1;
+    if ( computed_cap != expected_cap )
     {
-        TEST_ERROR("Computed sisze(%ld) differs from expected one(%ld)",computed_size,expected_size);
+        TEST_ERROR("Computed capacityu(%ld) differs from expected one(%ld)",computed_cap,expected_cap);
         return 1;
     }
 
-    size_t available_data = spss_length(&string);
-    size_t expected_data  = strlen(SUFFIX) + BIG_STRING_SIZE - 1;
-
-    if ( available_data != expected_data )
+    size_t available_data  = spss_length(&string);
+    size_t  expected_data  = strlen(SUFFIX) + BIG_STRING_SIZE ;
+    if (   available_data != expected_data )
     {
-        TEST_ERROR("Computed sisze(%ld) differs from expected one(%ld)",available_data,expected_data);
+        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",available_data,expected_data);
         return 1;
     }
 

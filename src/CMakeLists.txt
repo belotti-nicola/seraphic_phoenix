@@ -6,7 +6,6 @@ add_library(seraphic_phoenix STATIC
     datastructures/utility/safe_linear_buffer.c
     datastructures/utility/sp_string.c
     formats/sp_csvreader.c
-    utils/sp_utils.c
 )
 
 target_include_directories(seraphic_phoenix

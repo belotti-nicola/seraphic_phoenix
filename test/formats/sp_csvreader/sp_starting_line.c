@@ -6,7 +6,7 @@
 
 int main()
 {
-    sp_csvreader csvReader = {0};
+    sp_csvreader_t csvReader = {0};
 
     char buff[128] = {0};
     

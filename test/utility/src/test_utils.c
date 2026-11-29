@@ -1,4 +1,4 @@
-#include "sp_utils.h"
+#include "test_utils.h"
 
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -8,6 +8,7 @@
 #include <unistd.h>
 #include <dirent.h>
 #include <string.h>
+#include <limits.h>
 
 #define PATH_LEN 1024
 
@@ -164,31 +165,69 @@ long count_rows_across_files_impl(const char *dir_path, const char *prefix)
     return total_rows;
 }
 
-int STRING_TO_INT_impl(char *s)
+bool STRING_TO_INT_impl(char *s, int *value)
 {
-    if(s == NULL) return -1;
+    if(s == NULL) return false;
 
-    int retVal;
-
+    int tmp;
     if (strncmp(s, "0x", 2) == 0 || strncmp(s, "0X", 2) == 0)
-        retVal = (int)strtol(s, NULL, 16);
+        tmp = (int)strtol(s, NULL, 16);
     else
-        retVal = (int)strtol(s, NULL, 10);
+        tmp = (int)strtol(s, NULL, 10);
 
-    return retVal;
+    if ( tmp == UINT_MAX ) return false;
+
+    *value = tmp;
+    return true;
 }
 
-uint64_t STRING_TO_UINT64_impl(char *s)
+bool STRING_TO_UINT64_impl(char *s, uint64_t *value)
 {
-    if(s == NULL) return -1;
+    if(s == NULL) return false;
 
-    uint64_t retVal;
-
+    uint64_t tmp;
     if (strncmp(s, "0x", 2) == 0 || strncmp(s, "0X", 2) == 0)
-        retVal = strtoull(s, NULL, 16);
+        tmp = strtoull(s, NULL, 16);
     else
-        retVal = strtoull(s, NULL, 10);
+        tmp = strtoull(s, NULL, 10);
 
-    return retVal;
+    if ( tmp == UINT64_MAX) return false;
+
+    *value = tmp;
+    return true;
 }
 
+bool STRING_TO_BOOL_impl(char *s, bool *value)
+{
+    if ( s == NULL ) return false;
+
+    if ( strcmp(s,"true") == 0 )
+    {
+        *value = true;
+    }
+
+    if ( strcmp(s,"false") == 0 )
+    {
+        *value = false;
+    }
+
+    return true;
+}
+
+bool STRING_TO_SIZE_impl(char *s, char **ptr, size_t *value)
+{
+    if ( s == NULL ) return false;
+
+    if ( strcmp(s,"SIZE_MAX") == 0 )
+    {
+        *value = SIZE_MAX;
+        return true;
+    }
+
+    size_t tmp = strtoul(s,ptr,10);
+
+    if ( tmp == SIZE_MAX ) return false;
+
+    *value = tmp;
+    return true;
+}

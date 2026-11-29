@@ -2,6 +2,7 @@
 #include "internal/sp_utils.h"
 
 #include "test_utils.h"
+#include "internal/sp_utils.h"
 
 #include <string.h>
 #include <stdbool.h>

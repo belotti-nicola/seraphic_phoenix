@@ -1,18 +1,14 @@
 Next developments:
 
-
 1. Vectors (static vs incrementable)
 2. Arena allocators
 3. HashMap (static vs incrementable)
 4. build sources build test recompile all ...
-5. spss_resize is empty
-6. test_utils < - - - utils/.. 
+5. test/utils should include sp_utils macros
 
 Never too late to:
     - Docs
     - updateicons
-
-Big watch out:
 
 amalgamation: 
     CARE: umbrella.h should not be included. x86 vs arm
@@ -22,8 +18,10 @@ sp_string
     out-param for returns (so we can differ from OOM from empty string)
     warnings for unused returns
 
-
 Stream buffer:
 - schedule better SPINS
 - EMPTY WRITING READY for slots -> producers won't compete each other
 - 0-copy
+
+sp_csvreader
+    use sp_string (care to tests.) or simple with drop policy

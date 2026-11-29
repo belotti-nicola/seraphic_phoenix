@@ -14,7 +14,7 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Computed sisze(%ld) differs from expected one(%ld)",computed_size,expected_size);
+        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
         return 1;
     }
 

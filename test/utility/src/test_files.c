@@ -63,7 +63,9 @@ bool get_test_file_data(char *out, size_t out_size, char *relative_path)
 
     strcat( out,relative_path);
 
-    return file_exist(out);
+    bool retVal = file_exist(out);
+
+    return retVal;
 }
 
 bool file_exist(const char *path)

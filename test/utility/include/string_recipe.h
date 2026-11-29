@@ -15,5 +15,5 @@ typedef struct recipe_t
 
 } recipe_t;
 
-bool string_recipe_add_entry(recipe_t *recipe, gen_kind_t gen_token, size_t gen_size);
+bool   string_recipe_add_entry(recipe_t *recipe, gen_kind_t gen_token, size_t gen_size);
 size_t string_recipe_expected_size( recipe_t *recipe );

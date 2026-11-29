@@ -1,4 +1,5 @@
 #include "internal/datastructures/utility/futex.h"
+#include "test_utils.h"
 #include "internal/sp_utils.h"
 
 #include <pthread.h>

@@ -1,6 +1,6 @@
 #include "internal/formats/sp_csvreader.h"
 
-bool sp_csvreader_open(sp_csvreader *reader, const char *path)
+bool sp_csvreader_open(sp_csvreader_t*reader, const char *path)
 {
     if(reader == NULL || reader->records == NULL) return false;
 
@@ -10,11 +10,12 @@ bool sp_csvreader_open(sp_csvreader *reader, const char *path)
     reader->file          = ptr;
     reader->records_size  = 0;
     reader->starting_line = 1;
+    reader->current       = 0;
 
     return true;
 }
 
-bool sp_csvreader_next(sp_csvreader *reader)
+bool sp_csvreader_next(sp_csvreader_t*reader)
 {
     if(reader == NULL || reader->file == NULL) return false;
 
@@ -149,10 +150,12 @@ bool sp_csvreader_next(sp_csvreader *reader)
         }
     }
 
+    reader->current += 1;
+    
     return true;
 }
 
-bool sp_csvreader_close(sp_csvreader *reader)
+bool sp_csvreader_close(sp_csvreader_t*reader)
 {
     if(reader == NULL || reader->file == NULL) return false;
 

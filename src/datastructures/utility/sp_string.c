@@ -26,21 +26,18 @@ static inline char *spss_buffer(sp_string_t *s)
     else                    return s->heap_string.heap;
 }
 
+// WARNING: this function requires a already size-set string 
+// (spss_is heap spss_stack used size HEAP_FLAG  to check )
+// make sure to set it on creation.
 static inline void spss_set_length(sp_string_t *s, size_t new_len)
 {
     if ( s == NULL ) return ;
 
-    if ( spss_is_stack(s) )
-    {
-        s->size = new_len;
-        s->stack_string.stack[new_len] = '\0';
-    }
-    else
-    {   
-        s->size = new_len | SP_STRING_HEAP_FLAG;
-        s->heap_string.heap[new_len] = '\0';
-    }   
+    if ( spss_is_stack(s) )  s->size = new_len;
+    else                     s->size = new_len | SP_STRING_HEAP_FLAG;
 
+    char *buffer = spss_buffer(s);
+    buffer[new_len] = '\0';   
 }
 
 // WARNING: may relocate the buffer (malloc/realloc). Any pointer into
@@ -122,8 +119,7 @@ sp_string_t spss_ncreate(const char *buffer, size_t buffer_size)
         // SSO SCENARIO -- SIZE IS FINE AS IS
 
         memcpy(retVal.stack_string.stack,buffer,buffer_size);
-        retVal.stack_string.stack[ buffer_size ] = '\0';
-        retVal.size = buffer_size;
+        spss_set_length(&retVal,buffer_size);
 
         return retVal;
     }
@@ -131,10 +127,7 @@ sp_string_t spss_ncreate(const char *buffer, size_t buffer_size)
     {
         // HEAP SCENARIO -- SIZE WILL BE FLAGGED
 
-        size_t incremented_size = buffer_size * 2;
-
-        char *ptr = malloc(incremented_size * sizeof(char));
-        if ( ptr == NULL )
+        if ( spss_ensure_capacity(&retVal,buffer_size) == false )
         {
             retVal.stack_string.stack[0] = '\0';
             retVal.size = 0;
@@ -142,14 +135,11 @@ sp_string_t spss_ncreate(const char *buffer, size_t buffer_size)
             return retVal;
         }
         
-        memcpy(ptr, buffer, buffer_size);
-        ptr[buffer_size] = '\0';
-
-        retVal.size = buffer_size | SP_STRING_HEAP_FLAG;
+        memcpy(retVal.heap_string.heap, buffer, buffer_size);
         
-        retVal.heap_string.heap          = ptr;
-        retVal.heap_string.heap_max_size = incremented_size;
-
+        retVal.size = 0 | SP_STRING_HEAP_FLAG;  // NECESSARY since spss_set_length function
+        spss_set_length(&retVal,buffer_size);   // requires SP_HEAP_FLAG correctly set
+        
         return retVal;
     }
 }
@@ -203,7 +193,7 @@ size_t spss_capacity(const sp_string_t *string)
 
     if ( spss_is_heap(string) == true ) 
     {
-        return string->heap_string.heap_max_size;
+        return string->heap_string.heap_max_size -1;
     }
 
     return SP_SSO_SIZE - 1;
@@ -650,9 +640,9 @@ bool spss_ninsert(sp_string_t *s, size_t pos, const char *src, size_t len)
     // we should perform a double memcpy if it is the case
     if ( aliased == false )
     {
-        const char *insert_src = src + pos - len; 
-        char   *insert_dst = buffer + pos;
-        size_t insert_size = len ;
+        const char *insert_src = src; 
+        char       *insert_dst = buffer + pos;
+        size_t     insert_size = len ;
         memcpy( insert_dst, insert_src, insert_size );
 
         spss_set_length(s, size + len);
@@ -778,7 +768,7 @@ bool spss_resize(sp_string_t *s, size_t new_len, char fill)
     size_t old_cap = spss_capacity(s);
     size_t old_len = spss_length(s);
 
-    if ( new_len > old_len )
+    if ( new_len > old_cap )
     {
         if ( spss_ensure_capacity(s,new_len) == false ) return false;
 
@@ -789,7 +779,7 @@ bool spss_resize(sp_string_t *s, size_t new_len, char fill)
 
     }
     
-    if ( new_len < old_len )
+    if ( new_len < old_cap )
     {
         // Nothing to do here: 
         // we keep allocated buffer if heapped
@@ -845,7 +835,7 @@ bool spss_splice(sp_string_t *s, size_t pos, size_t del_len, const char *src, si
 
     if ( spss_erase(s,pos,del_len) == false ) return false;
 
-    if ( spss_nappend_cstr(s,src,src_len) == false ) return false;
+    if ( spss_ninsert(s,pos,src,src_len) == false ) return false;
 
     return true;    
 }
