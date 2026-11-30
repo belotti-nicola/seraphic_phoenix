@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -14,7 +14,7 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Computed size(%ld) is different from expected one(%ld).",computed_size,expected_size);
+        SP_TEST_ERROR("Computed size(%ld) is different from expected one(%ld).",computed_size,expected_size);
         return 1;
     }
 
@@ -25,14 +25,14 @@ int main()
 
         if ( computed_c != expected_c )
         {
-            TEST_ERROR("Computed char(%c) is different from expected one(%c).",computed_c,expected_c);
+            SP_TEST_ERROR("Computed char(%c) is different from expected one(%c).",computed_c,expected_c);
             return 1;
         }
     }
 
     if ( string_sso.stack_string.stack[ expected_size ] != '\0' )
     {
-        TEST_ERROR("Termination char is not present!");
+        SP_TEST_ERROR("Termination char is not present!");
         return 1;
     } 
 

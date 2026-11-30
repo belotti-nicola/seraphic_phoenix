@@ -1,6 +1,6 @@
 #include "internal/datastructures/utility/safe_linear_buffer.h"
 
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 #include <stdbool.h>
 
 #define BUFFER_SIZE 100
@@ -17,7 +17,7 @@ int main()
     bool ret_code = sb_init(&safe_buffer,buffer,BUFFER_SIZE);
     if ( ret_code == false)
     {
-        TRACE_ERROR_POSITION();
+        SP_TEST_ERROR();
         return 1;
     }
 
@@ -33,7 +33,7 @@ int main()
     ret_code = sb_copy_out(&safe_buffer,OFFSET,data,BYTES_COPY);
     if ( ret_code == false)
     {
-        TRACE_ERROR_POSITION();
+        SP_TEST_ERROR();
         return 1;
     }
 
@@ -44,8 +44,7 @@ int main()
         
         if ( found != expected )
         {
-            TRACE_ERROR_POSITION();
-            TEST_ERROR("found %u instead of %u (index %ld)",found,expected,i);
+            SP_TEST_ERROR("found %u instead of %u (index %ld)",found,expected,i);
             return 1;
         }
     }

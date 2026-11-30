@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #define CHAR        'Z'
 #define PREFIX_SIZE 2000
@@ -16,7 +16,7 @@ int main()
 
     if ( spss_append_char(&string,CHAR) == false )
     {
-        TEST_ERROR("Append failed.");
+        SP_TEST_ERROR("Append failed.");
         return 1;
     }
 
@@ -25,7 +25,7 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
+        SP_TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
         return 1;
     }
 
@@ -36,9 +36,9 @@ int main()
 
         if ( computed_char != expected_char )
         {
-            TEST_ERROR("Unexpected char at iteration %d.",i);
-            TEST_ERROR("Expected: %02X ( ASCII %c)", (unsigned char)expected_char,expected_char);
-            TEST_ERROR("Computed: %02X ( ASCII %c)", (unsigned char)computed_char,computed_char);
+            SP_TEST_ERROR("Unexpected char at iteration %d.",i);
+            SP_TEST_ERROR("Expected: %02X ( ASCII %c)", (unsigned char)expected_char,expected_char);
+            SP_TEST_ERROR("Computed: %02X ( ASCII %c)", (unsigned char)computed_char,computed_char);
             return 1;
         }
     }
@@ -47,8 +47,8 @@ int main()
 
     if ( appended != CHAR )
     {
-        TEST_ERROR("Termination char %c is not present!",CHAR);
-        TEST_ERROR("Found instead: %02X ( ASCII %c)", (unsigned char)appended,appended);
+        SP_TEST_ERROR("Termination char %c is not present!",CHAR);
+        SP_TEST_ERROR("Found instead: %02X ( ASCII %c)", (unsigned char)appended,appended);
         return 1;
     } 
 
@@ -56,8 +56,8 @@ int main()
 
     if ( termination != '\0' )
     {
-        TEST_ERROR("Termination char is not present!");
-        TEST_ERROR("Found instead: %02X ( ASCII %c)", (unsigned char)termination,termination);
+        SP_TEST_ERROR("Termination char is not present!");
+        SP_TEST_ERROR("Found instead: %02X ( ASCII %c)", (unsigned char)termination,termination);
         return 1;
     } 
 

@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <stdbool.h>
 
@@ -12,14 +12,14 @@ int main()
     bool b = spss_append_cstr(&string,TESTBUFFER);
     if ( b == false )
     {
-        TEST_ERROR("Could not append string.");
+        SP_TEST_ERROR("Could not append string.");
         return 1;
     }
 
     size_t expected = 20;
     if ( spss_length(&string) != expected )
     {
-        TEST_ERROR("Computed length(%ld) is different from expected(%ld)",spss_length(&string),expected);
+        SP_TEST_ERROR("Computed length(%ld) is different from expected(%ld)",spss_length(&string),expected);
         return 1;
     }
 

@@ -1,5 +1,5 @@
 #include "internal/datastructures/sp_ring_buffer.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 #include <stdbool.h>
 
 #define BUFFER_SIZE 100
@@ -17,29 +17,25 @@ int main()
     size_t  test_len  = 4;
     if (sp_rb_push(&rb,test,test_len) == false)
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("sp rb push failed.");
+        SP_TEST_ERROR("sp rb push failed.");
         return 1;
     }
 
     if (rb.current_size != 4 )
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("sp current_size error: found %ld instead of 4.",rb.current_size);
+        SP_TEST_ERROR("sp current_size error: found %ld instead of 4.",rb.current_size);
         return 1;
     }
 
     if (rb.start != 0)
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("sp start error: found %ld instead of 0.",rb.start);
+        SP_TEST_ERROR("sp start error: found %ld instead of 0.",rb.start);
         return 1;
     }
 
     if (rb.end != 4)
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("sp end error: found %ld instead of 4.",rb.end);
+        SP_TEST_ERROR("sp end error: found %ld instead of 4.",rb.end);
         return 1;
     }
 

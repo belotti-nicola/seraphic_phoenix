@@ -1,6 +1,6 @@
 #include "internal/datastructures/utility/sp_string.h"
 #include "internal/formats/sp_csvreader.h"
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 
 #include "test_utils.h"
 
@@ -25,7 +25,7 @@ bool load_test_case_from_csv(sp_csvreader_t*reader, find_test_data_t *test)
     size_t entries = reader->records_size;
     if ( entries == 0)
     {
-        TEST_ERROR("csv record is empty. skipping");
+        SP_TEST_ERROR("csv record is empty. skipping");
         return false;
     }
 
@@ -37,13 +37,13 @@ bool load_test_case_from_csv(sp_csvreader_t*reader, find_test_data_t *test)
     parse = STRING_TO_SIZE(rec_num_str,NULL,&rec_size);
     if ( parse == false ) 
     {
-        TEST_ERROR("Error: string conversion to int (%s)",rec_num_str);
+        SP_TEST_ERROR("Error: string conversion to int (%s)",rec_num_str);
         return false;               
     }
     size_t expected_entries = rec_size * 2 + 2;
     if ( reader->records_size != expected_entries )
     {
-        TEST_ERROR("csv record error: entries(%ld) does not match with expected ones(%ld)",reader->records_size,expected_entries);
+        SP_TEST_ERROR("csv record error: entries(%ld) does not match with expected ones(%ld)",reader->records_size,expected_entries);
         return false;
     }
     recipe.entries = rec_size;
@@ -59,7 +59,7 @@ bool load_test_case_from_csv(sp_csvreader_t*reader, find_test_data_t *test)
             parse = STRING_TO_SIZE(tmp,NULL,&size);
             if ( parse == false ) 
             {
-                TEST_ERROR("Error: string conversion to int (%s)",tmp);
+                SP_TEST_ERROR("Error: string conversion to int (%s)",tmp);
                 return false;
             }
             recipe.gen_size[index] = size;
@@ -70,7 +70,7 @@ bool load_test_case_from_csv(sp_csvreader_t*reader, find_test_data_t *test)
             parse = gen_kind_from_string(tmp,&kind);
             if ( parse == false )
             {
-                TEST_ERROR("Error: string conversion to gen_kind_ (%s)",tmp);
+                SP_TEST_ERROR("Error: string conversion to gen_kind_ (%s)",tmp);
                 return false;
             }
             recipe.gen_token[index] = kind;
@@ -93,7 +93,7 @@ bool run_test_case(find_test_data_t *test)
     char *buffer = (char *)malloc( buffer_size );
     if (  buffer == NULL )
     {
-        TEST_ERROR("Malloc failed.");
+        SP_TEST_ERROR("Malloc failed.");
         return false;
     }
 
@@ -101,14 +101,14 @@ bool run_test_case(find_test_data_t *test)
     
     if ( string_builder_init(&builder,buffer,buffer_size) == false )
     {
-        TEST_ERROR("Builder failed.");
+        SP_TEST_ERROR("Builder failed.");
         free(buffer);
         return false;
     }
 
     if ( string_builder_recipe(&builder,&recipe) == false )
     {
-        TEST_ERROR("Building string from recipe failed.");
+        SP_TEST_ERROR("Building string from recipe failed.");
         free(buffer);
         return false;
     }
@@ -122,9 +122,9 @@ bool run_test_case(find_test_data_t *test)
     
     if ( computed != expected )
     {
-        TEST_ERROR("Error: spss_find computed res differs from expected.");
-        TEST_ERROR("computed: %ld",computed);
-        TEST_ERROR("expected: %ld",expected);
+        SP_TEST_ERROR("Error: spss_find computed res differs from expected.");
+        SP_TEST_ERROR("computed: %ld",computed);
+        SP_TEST_ERROR("expected: %ld",expected);
         free(buffer);
         return 1;
     }
@@ -142,14 +142,14 @@ int main()
     bool exists = get_test_file_data(path, TEST_PATH_LEN,RELATIVE_PATH);
     if ( exists == false )
     {
-        TEST_ERROR("File %s does not exists.",path);
+        SP_TEST_ERROR("File %s does not exists.",path);
         return 1;
     }
 
     sp_csvreader_t reader = {0};
     if ( sp_csvreader_open(&reader,path) == false )
     {
-        TEST_ERROR("Could not open file %s.",path);
+        SP_TEST_ERROR("Could not open file %s.",path);
         return 1;
     }
 
@@ -161,14 +161,14 @@ int main()
         res = load_test_case_from_csv(&reader,&test_data);
         if ( res == false )
         {
-            TEST_ERROR("Error loading test number %ld.",iteration);
+            SP_TEST_ERROR("Error loading test number %ld.",iteration);
             return 1;
         }
 
         res = run_test_case(&test_data);
         if ( res == false )
         {
-            TEST_ERROR("Error running test number %ld.",iteration);
+            SP_TEST_ERROR("Error running test number %ld.",iteration);
             return 1;
         }
 

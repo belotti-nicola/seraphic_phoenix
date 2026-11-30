@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -26,7 +26,7 @@ int main()
 
     if ( spss_append_cstr(&string,suffix) == false )
     {
-        TEST_ERROR("Append failed.");
+        SP_TEST_ERROR("Append failed.");
         return 1;
     }
 
@@ -37,9 +37,9 @@ int main()
 
         if ( computed != expected )
         {
-            TEST_ERROR("Unexpected char at iteration %d.",i);
-            TEST_ERROR("Expected: %02X ( ASCII %c)", (unsigned char)expected,expected);
-            TEST_ERROR("Computed: %02X ( ASCII %c)", (unsigned char)computed,computed);
+            SP_TEST_ERROR("Unexpected char at iteration %d.",i);
+            SP_TEST_ERROR("Expected: %02X ( ASCII %c)", (unsigned char)expected,expected);
+            SP_TEST_ERROR("Computed: %02X ( ASCII %c)", (unsigned char)computed,computed);
             return 1;
         }
     }
@@ -54,9 +54,9 @@ int main()
         
         if ( computed != expected )
         {
-            TEST_ERROR("Unexpected char at iteration %d.",i);
-            TEST_ERROR("Expected: %02X ( ASCII %c)", (unsigned char)expected,expected);
-            TEST_ERROR("Computed: %02X ( ASCII %c)", (unsigned char)computed,computed);
+            SP_TEST_ERROR("Unexpected char at iteration %d.",i);
+            SP_TEST_ERROR("Expected: %02X ( ASCII %c)", (unsigned char)expected,expected);
+            SP_TEST_ERROR("Computed: %02X ( ASCII %c)", (unsigned char)computed,computed);
             return 1;
         }
     }

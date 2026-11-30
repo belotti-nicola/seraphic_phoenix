@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <stdlib.h>
 
@@ -93,11 +93,11 @@ int main()
 
         if ( computed_res != expected_res )
         {
-            TEST_ERROR("Error at iteration %d : spss_erase exit code (%s) differs from expected one (%s)",
+            SP_TEST_ERROR("Error at iteration %d : spss_erase exit code (%s) differs from expected one (%s)",
                 i,
                 computed_res ? "true" : "false",
                 expected_res ? "true" : "false" );
-            TEST_ERROR("Test case line: %d",line);
+            SP_TEST_ERROR("Test case line: %d",line);
             return 1;
         }
 
@@ -105,7 +105,7 @@ int main()
 
         free(buf);
 
-        TEST_INFO("Test case %d: success.",i);
+        SP_TEST_INFO("Test case %d: success.",i);
     }
 
     return 0;

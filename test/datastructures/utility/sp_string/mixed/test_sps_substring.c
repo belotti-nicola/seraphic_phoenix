@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 
 #include "test_utils.h"
 
@@ -34,13 +34,13 @@ bool setup_test_cases(substring_case_t *substrings, size_t substring_cases)
 
         if ( string_builder_init(&builder,ptr,expected_size) == false )
         {
-            TEST_ERROR("Error at iteration %d: string_builder_init failed.",i);
+            SP_TEST_ERROR("Error at iteration %d: string_builder_init failed.",i);
             return false;
         }
 
         if ( string_builder_recipe(&builder,&recipe) == false )
         {
-            TEST_ERROR("Error at iteration %d: string_builder_recipe failed.",i);
+            SP_TEST_ERROR("Error at iteration %d: string_builder_recipe failed.",i);
             return false;
         }
 
@@ -137,7 +137,7 @@ int main()
     bool b = setup_test_cases(substrings_cases,TEST_CASES);
     if ( b == false )
     {
-        TEST_ERROR("Error creating test cases.");
+        SP_TEST_ERROR("Error creating test cases.");
         return 1;
     }
 
@@ -157,8 +157,8 @@ int main()
 
         if ( computed_size != expected_size ) 
         {
-            TEST_ERROR("Error at iteration %d",i);
-            TEST_ERROR("Computed size (%ld) differs from expected one(%ld)",computed_size, expected_size);
+            SP_TEST_ERROR("Error at iteration %d",i);
+            SP_TEST_ERROR("Computed size (%ld) differs from expected one(%ld)",computed_size, expected_size);
             return 1;
         }
 
@@ -168,16 +168,16 @@ int main()
 
         if ( strncmp(computed_cstr,expected_cstr,cmp_size) != 0 )
         {
-            TEST_ERROR("Error at iteration %d",i);
-            TEST_ERROR("spss_equals_cstr is false!");
-            TEST_ERROR("Computed: %s",computed_cstr);
-            TEST_ERROR("Expected: %.*s",(int)len,expected_cstr);
+            SP_TEST_ERROR("Error at iteration %d",i);
+            SP_TEST_ERROR("spss_equals_cstr is false!");
+            SP_TEST_ERROR("Computed: %s",computed_cstr);
+            SP_TEST_ERROR("Expected: %.*s",(int)len,expected_cstr);
             return 1;
         }
         
         spss_destroy(&string);
 
-        TEST_INFO("Test case %d: success.",i);
+        SP_TEST_INFO("Test case %d: success.",i);
     }
 
     for ( int i = 0 ; i < TEST_CASES ; i ++ )

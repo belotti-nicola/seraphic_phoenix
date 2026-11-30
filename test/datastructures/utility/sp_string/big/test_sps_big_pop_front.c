@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -21,7 +21,7 @@ int main()
 
     if ( spss_pop_front(&string_big) == false )
     {
-        TEST_ERROR("spss_pop_back fail.");
+        SP_TEST_ERROR("spss_pop_back fail.");
         return 1;
     }
 
@@ -30,19 +30,19 @@ int main()
 
     if ( expected_size != computed_size )
     {
-        TEST_ERROR("Expected size differs from computed one.");
+        SP_TEST_ERROR("Expected size differs from computed one.");
         return 1;
     }
 
     if ( spss_front(&string_big) != 'b' )
     {
-        TEST_ERROR("Expected first character differs from computed one.");
+        SP_TEST_ERROR("Expected first character differs from computed one.");
         return 1;
     }
 
     spss_destroy(&string_big);
 
-    TEST_INFO("Test success.");
+    SP_TEST_INFO("Test success.");
     return 0;
 }
 

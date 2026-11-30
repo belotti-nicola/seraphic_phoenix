@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -20,19 +20,19 @@ int main()
 
     if ( spss_set_at(&string_big,100,'b') == false )
     {
-        TEST_ERROR("First set fail.");
+        SP_TEST_ERROR("First set fail.");
         return 1;
     }
     
     if ( spss_set_at(&string_big,200,'c') == false )
     {
-        TEST_ERROR("Second set fail.");
+        SP_TEST_ERROR("Second set fail.");
         return 1;
     }
     
     if ( spss_set_at(&string_big,300,'d') == false )
     {
-        TEST_ERROR("Third set fail.");
+        SP_TEST_ERROR("Third set fail.");
         return 1;
     }
 
@@ -40,31 +40,31 @@ int main()
 
     if ( strlen(cstr) != BIG_BUFFER - 1 )
     {
-        TEST_ERROR("Unexpected strlen.");
+        SP_TEST_ERROR("Unexpected strlen.");
         return 1;
     }
 
     if ( cstr[100] != 'b' )
     {
-        TEST_ERROR("First set fail.");
+        SP_TEST_ERROR("First set fail.");
         return 1;
     }
 
     if ( cstr[200] != 'c' )
     {
-        TEST_ERROR("Second set fail.");
+        SP_TEST_ERROR("Second set fail.");
         return 1;
     }
 
     if ( cstr[300] != 'd' )
     {
-        TEST_ERROR("Third set fail.");
+        SP_TEST_ERROR("Third set fail.");
         return 1;
     }
 
     spss_destroy(&string_big);
 
-    TEST_INFO("Test success.");
+    SP_TEST_INFO("Test success.");
     return 0;
 }
 

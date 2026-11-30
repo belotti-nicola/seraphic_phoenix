@@ -1,8 +1,8 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 
 #include "test_utils.h"
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -36,7 +36,7 @@ int main()
 
     if ( test_cases_setup(&tests,MAX_TESTS, test_size) == false )
     {
-        TEST_ERROR("test_cases_setup error.");
+        SP_TEST_ERROR("test_cases_setup error.");
         return 1;
     }
 
@@ -64,19 +64,19 @@ int main()
         char *ptr = (char *)malloc( malloc_size );
         if ( ptr == NULL )
         {
-            TEST_ERROR("malloc fail at iteration %d.",i);
+            SP_TEST_ERROR("malloc fail at iteration %d.",i);
             return 1;
         }
         
         if ( string_builder_init(&builder,ptr,malloc_size) == false )
         {
-            TEST_ERROR("string_builder_init failed at iteration %d.",i);
+            SP_TEST_ERROR("string_builder_init failed at iteration %d.",i);
             return 1;
         }
 
         if ( string_builder_recipe(&builder,&rec) == false )
         {
-            TEST_ERROR("string_builder_init failed at iteration %d.",i);
+            SP_TEST_ERROR("string_builder_init failed at iteration %d.",i);
             return 1;
         }
 
@@ -88,7 +88,7 @@ int main()
     nerase_data_t *current = (nerase_data_t *)test_cases_next(&tests);
     if ( current == NULL ) 
     {
-        TEST_ERROR("Test set is empty.");
+        SP_TEST_ERROR("Test set is empty.");
         return 1;
     }
 
@@ -106,7 +106,7 @@ int main()
 
         if ( spss_erase(&string,pos,len) == false )
         {
-            TEST_ERROR("p fail.");
+            SP_TEST_ERROR("p fail.");
             return 1;
         }
 
@@ -114,9 +114,9 @@ int main()
         size_t expected_size = test_compute_size_check(old_size,pos,len);
         if ( computed_size != expected_size )
         {
-            TEST_ERROR("Error at iteration %ld :: spss_erase :: length check fail.",do_while_i);
-            TEST_ERROR("Computed %zu",computed_size);
-            TEST_ERROR("Expected %zu",expected_size);
+            SP_TEST_ERROR("Error at iteration %ld :: spss_erase :: length check fail.",do_while_i);
+            SP_TEST_ERROR("Computed %zu",computed_size);
+            SP_TEST_ERROR("Expected %zu",expected_size);
             return 1;
         }
 
@@ -131,14 +131,14 @@ int main()
 
             if ( computed != expected )
             {
-                TEST_ERROR("Error for test sample %ld",do_while_i);
-                TEST_ERROR("Checking %d-th char (before pos)",before_pos_i);
-                TEST_ERROR("Computed: %c (%02X)",computed,(unsigned char)computed);
-                TEST_ERROR("Expected: %c (%02X)",expected,(unsigned char)expected);
-                TEST_ERROR("len: %ld",len);
-                TEST_ERROR("pos: %ld",pos);
-                TEST_ERROR("string computed: %s",spss_cstr(&string));
-                TEST_ERROR("string expected: %s",spss_cstr(&cloned));
+                SP_TEST_ERROR("Error for test sample %ld",do_while_i);
+                SP_TEST_ERROR("Checking %d-th char (before pos)",before_pos_i);
+                SP_TEST_ERROR("Computed: %c (%02X)",computed,(unsigned char)computed);
+                SP_TEST_ERROR("Expected: %c (%02X)",expected,(unsigned char)expected);
+                SP_TEST_ERROR("len: %ld",len);
+                SP_TEST_ERROR("pos: %ld",pos);
+                SP_TEST_ERROR("string computed: %s",spss_cstr(&string));
+                SP_TEST_ERROR("string expected: %s",spss_cstr(&cloned));
                 return 1;
             }
         }
@@ -154,14 +154,14 @@ int main()
 
             if ( computed != expected )
             {
-                TEST_ERROR("Error for test sample %ld",do_while_i);
-                TEST_ERROR("Checking char %d after pos",after_pos_i);
-                TEST_ERROR("Computed: %c",computed);
-                TEST_ERROR("Expected: %c",expected);
-                TEST_ERROR("len: %ld",len);
-                TEST_ERROR("pos: %ld",pos);
-                TEST_ERROR("string computed: %s",spss_cstr(&string));
-                TEST_ERROR("string expected: %s",spss_cstr(&cloned));
+                SP_TEST_ERROR("Error for test sample %ld",do_while_i);
+                SP_TEST_ERROR("Checking char %d after pos",after_pos_i);
+                SP_TEST_ERROR("Computed: %c",computed);
+                SP_TEST_ERROR("Expected: %c",expected);
+                SP_TEST_ERROR("len: %ld",len);
+                SP_TEST_ERROR("pos: %ld",pos);
+                SP_TEST_ERROR("string computed: %s",spss_cstr(&string));
+                SP_TEST_ERROR("string expected: %s",spss_cstr(&cloned));
                 return 1;
             }
         }
@@ -179,7 +179,7 @@ int main()
 
     test_cases_destroy(&tests);
 
-    TEST_INFO("Test success");
+    SP_TEST_INFO("Test success");
     return 0;
 
 }

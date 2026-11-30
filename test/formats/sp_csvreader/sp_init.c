@@ -14,8 +14,7 @@ int main()
 
     if(sp_csvreader_open(&csvReader,buff) == false)
     {
-        TRACE_ERROR_POSITION();
-        TEST_INFO("Error opening: %s",buff);
+        SP_TEST_INFO("Error opening: %s",buff);
         return 1;
     }
 

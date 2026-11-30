@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #define BIG_BUFFER 4096
 
@@ -19,7 +19,7 @@ int main()
 
     if ( computed_len != expected_len )
     {
-        TEST_ERROR("Computed length(%ld) is different from expected(%ld)",computed_len,expected_len);
+        SP_TEST_ERROR("Computed length(%ld) is different from expected(%ld)",computed_len,expected_len);
         return 1;
     }
 
@@ -30,22 +30,22 @@ int main()
 
         if ( computed != expected )
         {
-            TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
-            TEST_ERROR("Computed: %02X", (unsigned char)computed);
-            TEST_ERROR("Expected: %02X", (unsigned char)expected);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed: %02X", (unsigned char)computed);
+            SP_TEST_ERROR("Expected: %02X", (unsigned char)expected);
             return 1;
         }
     }
 
     if ( string_big.heap_string.heap[ BIG_BUFFER - 1 ] != '\0' )
     {
-        TEST_ERROR("Termination char is not present!");
+        SP_TEST_ERROR("Termination char is not present!");
         return 1;
     }
 
     spss_destroy(&string_big);
 
-    TEST_INFO("Test success.");
+    SP_TEST_INFO("Test success.");
     return 0;
 }
 

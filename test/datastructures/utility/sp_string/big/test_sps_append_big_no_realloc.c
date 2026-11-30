@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -20,7 +20,7 @@ int main()
 
     if ( spss_nappend_cstr(&string,SUFFIX,strlen(SUFFIX)) == false )
     {
-        TEST_ERROR("Append failed.");
+        SP_TEST_ERROR("Append failed.");
         return 1;
     }
 
@@ -28,7 +28,7 @@ int main()
     size_t expected_cap = BIG_STRING_SIZE + BIG_STRING_SIZE / 2 - 1;
     if ( computed_cap != expected_cap )
     {
-        TEST_ERROR("Computed capacityu(%ld) differs from expected one(%ld)",computed_cap,expected_cap);
+        SP_TEST_ERROR("Computed capacityu(%ld) differs from expected one(%ld)",computed_cap,expected_cap);
         return 1;
     }
 
@@ -36,7 +36,7 @@ int main()
     size_t  expected_data  = strlen(SUFFIX) + BIG_STRING_SIZE ;
     if (   available_data != expected_data )
     {
-        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",available_data,expected_data);
+        SP_TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",available_data,expected_data);
         return 1;
     }
 
@@ -48,9 +48,9 @@ int main()
 
         if ( computed_c != expected_c )
         {
-            TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
-            TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
-            TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
+            SP_TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
             return 1;
         }
     }
@@ -63,9 +63,9 @@ int main()
 
         if ( computed_c != expected_c )
         {
-            TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
-            TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
-            TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
+            SP_TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
             return 1;
         }
     }
@@ -73,8 +73,8 @@ int main()
     char termination_c = string.heap_string.heap[ available_data ];
     if ( termination_c != '\0' )
     {
-        TEST_ERROR("Termination char is not present!");
-        TEST_ERROR("Found: %02X", (unsigned char)termination_c);
+        SP_TEST_ERROR("Termination char is not present!");
+        SP_TEST_ERROR("Found: %02X", (unsigned char)termination_c);
         return 1;
     } 
 

@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -14,7 +14,7 @@ int main()
 
     if ( computed_len != expected_len )
     {
-        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_len,expected_len);
+        SP_TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_len,expected_len);
         return 1;        
     }
    

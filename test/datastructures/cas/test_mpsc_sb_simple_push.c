@@ -1,5 +1,5 @@
 #include "internal/datastructures/cas/mpsc_stream_buffer.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #define TEST        "aa"
 #define BUFFER_SIZE 100
@@ -13,7 +13,7 @@ int main()
     exit_code = sb_init(&safe_buffer,buffer,BUFFER_SIZE);
     if (exit_code == false)
     {
-        TEST_ERROR("sb_init failed");
+        SP_TEST_ERROR("sb_init failed");
         return 1;
     }
     
@@ -21,7 +21,7 @@ int main()
     exit_code = sp_mpsc_sb_init(&sb,&safe_buffer);
     if (exit_code == false)
     {
-        TEST_ERROR("sp_mpsc_sb_init failed");
+        SP_TEST_ERROR("sp_mpsc_sb_init failed");
         return 1;
     }
 
@@ -29,7 +29,7 @@ int main()
     exit_code = sp_mpsc_sb_push(&sb,TEST,sizeof(TEST));
     if (exit_code == false)
     {
-        TEST_ERROR("sp_mpsc_sb_push failed");
+        SP_TEST_ERROR("sp_mpsc_sb_push failed");
         return 1;
     }
 

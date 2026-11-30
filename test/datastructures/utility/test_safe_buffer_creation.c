@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/safe_linear_buffer.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <stdbool.h>
 
@@ -15,7 +15,7 @@ int main()
     bool ret_code = sb_init(&safe_buffer,buffer,BUFFER_SIZE);
     if ( ret_code == false)
     {
-        TRACE_ERROR_POSITION();
+        SP_TEST_ERROR();
         return 1;
     }
 
@@ -26,19 +26,18 @@ int main()
         uint8_t found    = safe_buffer.buffer[i];
         if ( buffer[i] != safe_buffer.buffer[i] )
         {
-            TRACE_ERROR_POSITION();
-            TEST_ERROR("Error in initialization: safe_buffer differs from buffer at index %ld(found %u instead of %u)",i,found,expected);
+            SP_TEST_ERROR("Error in initialization: safe_buffer differs from buffer at index %ld(found %u instead of %u)",i,found,expected);
             return 1;
         }
 
         if ( buffer[i] != 0 )
         {
-            TRACE_ERROR_POSITION();
-            TEST_ERROR("Error in initialization: safe_buffer is not equal to 0 at index %ld(found %u instead of 0)",i,found);
+            SP_TEST_ERROR("Error in initialization: safe_buffer is not equal to 0 at index %ld(found %u instead of 0)",i,found);
             return 1;
         }
     }
 
+    SP_TEST_INFO("Test success");
     return 0;
 }
 

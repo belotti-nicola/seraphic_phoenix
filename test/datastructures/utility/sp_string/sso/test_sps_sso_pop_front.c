@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -14,26 +14,26 @@ int main()
     bool b  = spss_pop_front(&string_sso);
     if ( b == false )
     {
-        TEST_ERROR("Pop back fail.");
+        SP_TEST_ERROR("Pop back fail.");
         return 1;
     }
 
     if ( spss_length(&string_sso) != strlen(BUFFER) - 1 )
     {
-        TEST_ERROR("Expected size differs from computed one.");
-        TEST_ERROR("%ld",spss_length(&string_sso));
+        SP_TEST_ERROR("Expected size differs from computed one.");
+        SP_TEST_ERROR("%ld",spss_length(&string_sso));
         return 1;
     }
 
     if ( spss_front(&string) != "2" )
     {
-        TEST_ERROR("Expected front character differs from expected one.");
+        SP_TEST_ERROR("Expected front character differs from expected one.");
         return 1;
     }
 
     spss_destroy(&string_sso);
 
-    TEST_INFO("Test success.");
+    SP_TEST_INFO("Test success.");
     return 0;
 }
 

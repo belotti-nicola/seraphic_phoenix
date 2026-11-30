@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -30,13 +30,13 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Expected size(%ld) differs from computed one(%ld).",expected_size,computed_size);
+        SP_TEST_ERROR("Expected size(%ld) differs from computed one(%ld).",expected_size,computed_size);
         return 1;
     }
 
     if ( spss_append_cstr(&string,suffix) == false )
     {
-        TEST_ERROR("Append failed.");
+        SP_TEST_ERROR("Append failed.");
         return 1;
     }
 
@@ -45,7 +45,7 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Expected size(%ld) differs from computed one(%ld).",expected_size,computed_size);
+        SP_TEST_ERROR("Expected size(%ld) differs from computed one(%ld).",expected_size,computed_size);
         return 1;
     }
 

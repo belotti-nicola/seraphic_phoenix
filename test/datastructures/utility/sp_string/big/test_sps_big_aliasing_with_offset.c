@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -20,7 +20,7 @@ int main()
     const char *string_cstr = spss_cstr(&string) + OFFSET ;
     if ( spss_append_cstr( &string, string_cstr ) == false )
     {
-        TEST_ERROR("Append failed.");
+        SP_TEST_ERROR("Append failed.");
         return 1;
     }
 
@@ -29,7 +29,7 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
+        SP_TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
         return 1;
     }
 
@@ -44,9 +44,9 @@ int main()
 
         if ( computed_char != expected_char)
         {
-            TEST_ERROR("Unexpected char at iteration %d (offset %ld).",i,offset);
-            TEST_ERROR("Expected: %02X ( ASCII '%c')", (unsigned char)expected_char,expected_char);
-            TEST_ERROR("Computed: %02X ( ASCII '%c')", (unsigned char)computed_char,computed_char);
+            SP_TEST_ERROR("Unexpected char at iteration %d (offset %ld).",i,offset);
+            SP_TEST_ERROR("Expected: %02X ( ASCII '%c')", (unsigned char)expected_char,expected_char);
+            SP_TEST_ERROR("Computed: %02X ( ASCII '%c')", (unsigned char)computed_char,computed_char);
 
             return 1;
         }

@@ -1,6 +1,6 @@
 #include "test_utils.h"
 
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 #include "internal/formats/sp_csvreader.h"
 #include "internal/datastructures/utility/sp_string.h"
 
@@ -22,13 +22,13 @@ bool load_test_from_csv(sp_csvreader_t*reader, data_t *test)
 {
     if ( reader == NULL || test == NULL)
     {
-        TEST_ERROR("Null pointer in function arguments.");
+        SP_TEST_ERROR("Null pointer in function arguments.");
         return false;
     }
 
     if ( reader->records_size == 0 )
     {
-        TEST_ERROR("Error: no entries in the csv.");
+        SP_TEST_ERROR("Error: no entries in the csv.");
         return false;
     }
 
@@ -36,7 +36,7 @@ bool load_test_from_csv(sp_csvreader_t*reader, data_t *test)
 
     if ( STRING_TO_SIZE(reader->records[0],NULL,&recipe_len) == false )
     {
-        TEST_ERROR("Error: no entries in the csv.");
+        SP_TEST_ERROR("Error: no entries in the csv.");
         return false;
     }
 
@@ -51,12 +51,12 @@ bool load_test_from_csv(sp_csvreader_t*reader, data_t *test)
         char *gen_kind_str = reader->records[offset+1];
         if ( gen_kind_from_string(gen_kind_str,&tmp_kind) == false )
         {
-            TEST_ERROR("Error: creating gen_kind data from csv(%s)",gen_kind_str);
+            SP_TEST_ERROR("Error: creating gen_kind data from csv(%s)",gen_kind_str);
             return false;
         }
         if ( STRING_TO_INT(int_str,&tmp_int) == false )
         {
-            TEST_ERROR("Error: creating gen_kind size from csv(%s)",int_str);
+            SP_TEST_ERROR("Error: creating gen_kind size from csv(%s)",int_str);
             return false;
         }
         
@@ -80,7 +80,7 @@ bool run_test(data_t data)
     char *buffer = (char *)malloc( buffer_size );
     if (  buffer == NULL )
     {
-        TEST_ERROR("Malloc failed.");
+        SP_TEST_ERROR("Malloc failed.");
         return false;
     }
 
@@ -88,14 +88,14 @@ bool run_test(data_t data)
     
     if ( string_builder_init(&builder,buffer,buffer_size) == false )
     {
-        TEST_ERROR("Builder failed.");
+        SP_TEST_ERROR("Builder failed.");
         free(buffer);
         return false;
     }
 
     if ( string_builder_recipe(&builder,&recipe) == false )
     {
-        TEST_ERROR("Building string from recipe failed.");
+        SP_TEST_ERROR("Building string from recipe failed.");
         free(buffer);
         return false;
     }
@@ -106,9 +106,9 @@ bool run_test(data_t data)
     bool expected = naive_equal(spss_cstr(&string),data.string);
     if ( computed != expected )
     {
-        TEST_ERROR("Error: spss_compare_cstr computed res differs from expected.");
-        TEST_ERROR("spss_equals_cstr: %s",computed?"true" : "false");
-        TEST_ERROR("naive_equal     : %s",expected?"true" : "false");
+        SP_TEST_ERROR("Error: spss_compare_cstr computed res differs from expected.");
+        SP_TEST_ERROR("spss_equals_cstr: %s",computed?"true" : "false");
+        SP_TEST_ERROR("naive_equal     : %s",expected?"true" : "false");
         free(buffer);
         return false;
     }
@@ -125,14 +125,14 @@ int main()
     bool exists = get_test_file_data(path, TEST_PATH_LEN,RELATIVE_PATH);
     if ( exists == false )
     {
-        TEST_ERROR("File %s does not exists.",path);
+        SP_TEST_ERROR("File %s does not exists.",path);
         return 1;
     }
 
     sp_csvreader_t reader = {0};
     if ( sp_csvreader_open(&reader,path) == false )
     {
-        TEST_ERROR("Could not open file %s.",path);
+        SP_TEST_ERROR("Could not open file %s.",path);
         return 1;
     }
 
@@ -143,14 +143,14 @@ int main()
         bool res = load_test_from_csv(&reader,&test);
         if ( res == false )
         {
-            TEST_ERROR("Error loading test at iteration %ld.",iteration);
+            SP_TEST_ERROR("Error loading test at iteration %ld.",iteration);
             return 1;
         }
 
         res = run_test(test);
         if ( res == false )
         {
-            TEST_ERROR("Error running test at iteration %ld.",iteration);
+            SP_TEST_ERROR("Error running test at iteration %ld.",iteration);
             return 1;
         }
     }

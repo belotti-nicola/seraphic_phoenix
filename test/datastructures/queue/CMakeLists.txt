@@ -1,1 +1,1 @@
-add_seraphic_phoenix_test(TestQ test_sp_queue.c)
+add_seraphic_phoenix_test(TestSimpleQ test_sp_queue.c)

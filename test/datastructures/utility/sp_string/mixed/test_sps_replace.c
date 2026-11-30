@@ -2,7 +2,7 @@
 
 #include "string_allocator.h"
 
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 #include "internal/formats/sp_csvreader.h"
 #include "internal/datastructures/utility/sp_string.h"
 
@@ -32,9 +32,9 @@ bool check_replace_done(const char *original, const char *computed, const char *
             char expected_c  = original[ i ];
             if ( computed_c != expected_c )
             {
-                TEST_ERROR("Error checking left bytes (%d)",i);
-                TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
-                TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
+                SP_TEST_ERROR("Error checking left bytes (%d)",i);
+                SP_TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
+                SP_TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
                 return false;
             }
         }
@@ -46,9 +46,9 @@ bool check_replace_done(const char *original, const char *computed, const char *
         char expected_c  = to[ i ];
         if ( computed_c != expected_c )
         {
-            TEST_ERROR("Error checking replaced bytes (%d)",i);
-            TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
-            TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
+            SP_TEST_ERROR("Error checking replaced bytes (%d)",i);
+            SP_TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
+            SP_TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
             return false;
         }
     }
@@ -62,9 +62,9 @@ bool check_replace_done(const char *original, const char *computed, const char *
             char expected_c  = original[ pos + from_len + i];
             if ( computed_c != expected_c )
             {
-                TEST_ERROR("Error checking right bytes (%d)",i);
-                TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
-                TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
+                SP_TEST_ERROR("Error checking right bytes (%d)",i);
+                SP_TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
+                SP_TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
                 return false;
             }
         }
@@ -80,14 +80,14 @@ int main()
     bool exists = get_test_file_data(path, TEST_PATH_LEN,RELATIVE_PATH);
     if ( exists == false )
     {
-        TEST_ERROR("File %s does not exists.",path);
+        SP_TEST_ERROR("File %s does not exists.",path);
         return 1;
     }
 
     sp_csvreader_t reader = {0};
     if ( sp_csvreader_open(&reader,path) == false )
     {
-        TEST_ERROR("Could not open file %s.",path);
+        SP_TEST_ERROR("Could not open file %s.",path);
         return 1;
     }
 
@@ -96,21 +96,21 @@ int main()
         size_t curr = reader.current - 1 ; // already nexted
         if ( reader.records_size < 3 )
         {
-            TEST_ERROR("Uncorrect record size found for record %ld.",curr);
+            SP_TEST_ERROR("Uncorrect record size found for record %ld.",curr);
             sp_csvreader_close(&reader);
             return 1;
         }
         char *ptr = string_allocator(reader.records[0]);
         if ( ptr == NULL )
         {
-            TEST_ERROR("string_allocator failed for record %ld.",curr);
+            SP_TEST_ERROR("string_allocator failed for record %ld.",curr);
             sp_csvreader_close(&reader);
             return 1;
         }
         char *original = strdup(ptr);
         if ( original == NULL )
         {
-            TEST_ERROR("strdup original failed for record %ld.",curr);
+            SP_TEST_ERROR("strdup original failed for record %ld.",curr);
             sp_csvreader_close(&reader);
             return 1;
         }
@@ -126,17 +126,17 @@ int main()
 
         if ( computed != expected )
         {
-            TEST_ERROR("Computed spss_replace differs from expected one for record %ld.",curr);
-            TEST_ERROR("Computed: %s.",computed ? "true" : false);
-            TEST_ERROR("Expected: %s.",expected ? "true" : false);
+            SP_TEST_ERROR("Computed spss_replace differs from expected one for record %ld.",curr);
+            SP_TEST_ERROR("Computed: %s.",computed ? "true" : false);
+            SP_TEST_ERROR("Expected: %s.",expected ? "true" : false);
             return 1;
         }
 
         if ( expected == true && check_replace_done( original,spss_cstr(&string),from,to ) == false)
         {
-            TEST_ERROR("Computed spss_replace error for record %ld.",curr);
-            TEST_ERROR("Computed: %s.",computed ? "true" : false);
-            TEST_ERROR("Expected: %s.",expected ? "true" : false);
+            SP_TEST_ERROR("Computed spss_replace error for record %ld.",curr);
+            SP_TEST_ERROR("Computed: %s.",computed ? "true" : false);
+            SP_TEST_ERROR("Expected: %s.",expected ? "true" : false);
             return 1;
         }
         else 
@@ -150,6 +150,6 @@ int main()
 
     sp_csvreader_close(&reader);
 
-    TEST_INFO("Test success!");
+    SP_TEST_INFO("Test success!");
     return 0;
 }

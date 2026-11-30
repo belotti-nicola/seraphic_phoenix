@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -20,13 +20,13 @@ int main()
 
     if ( spss_back(&string_big) != 'a' )
     {
-        TEST_ERROR("Back fail.");
+        SP_TEST_ERROR("Back fail.");
         return 1;
     }
 
     spss_destroy(&string_big);
 
-    TEST_INFO("Test success.");
+    SP_TEST_INFO("Test success.");
     return 0;
 }
 

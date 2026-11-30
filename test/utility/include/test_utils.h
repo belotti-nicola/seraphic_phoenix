@@ -7,6 +7,8 @@
 #include "string_fun_utility.h"
 #include "string_allocator.h"
 
+#include "sp_utils.h"
+
 
 #include "test_cases.h"
 
@@ -21,6 +23,12 @@
 #include <dirent.h>
 #include <string.h>
 #include <limits.h>
+
+#define SP_TEST_INFO(fmt, ...) \
+    SP_TRACE_MSG("[TEST INFO] %s:%d: " fmt, __FILE__,__LINE__, ##__VA_ARGS__) \
+
+#define SP_TEST_ERROR(fmt, ...) \
+    SP_TRACE_MSG("[TEST ERROR] %s:%d: " fmt, __FILE__,__LINE__, ##__VA_ARGS__) \
 
 #define PATH_LEN 1024
 

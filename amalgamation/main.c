@@ -10,7 +10,7 @@ int main()
 
 	sp_rb_setup(&rb,buffer,256);
 
-	TEST_ERROR("ok");
+	SP_TEST_ERROR("ok");
 
 	return 0;
 }

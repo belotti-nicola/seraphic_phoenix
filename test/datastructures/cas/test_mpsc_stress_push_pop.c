@@ -1,6 +1,6 @@
 #include "internal/datastructures/cas/mpsc_stream_buffer.h"
 #include "internal/datastructures/utility/safe_linear_buffer.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 #include <stdbool.h>
 #include <pthread.h>
 #include <stdlib.h>
@@ -66,7 +66,7 @@ int main()
     exit_code = sb_init(&safe_buffer,buffer,BUFFER_SIZE);
     if (exit_code == false)
     {
-        TEST_ERROR("sb_init failed");
+        SP_TEST_ERROR("sb_init failed");
         return 1;
     }
     
@@ -74,15 +74,14 @@ int main()
     exit_code = sp_mpsc_sb_init(&sb,&safe_buffer);
     if (exit_code == false)
     {
-        TEST_ERROR("sp_mpsc_sb_init failed");
+        SP_TEST_ERROR("sp_mpsc_sb_init failed");
         return 1;
     }
 
     pthread_t consumer;
     if ( pthread_create(&consumer,NULL,consumer_function,&sb) != 0 )
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("Could not create consumer.");
+        SP_TEST_ERROR("Could not create consumer.");
         return 1;
     }
 
@@ -91,8 +90,7 @@ int main()
     {
         if ( pthread_create(&producers[i],NULL,producers_function,&sb) != 0)
         {
-            TRACE_ERROR_POSITION();
-            TEST_ERROR("Could not create producer.");
+            SP_TEST_ERROR("Could not create producer.");
             return 1;
         }
     }

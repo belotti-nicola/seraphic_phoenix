@@ -1,5 +1,5 @@
 #include "seraphic_phoenix.h"
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 
 #include <string.h>
 
@@ -15,8 +15,7 @@ int main()
 
     if ( sp_csvreader_open(&csvReader,buff) == false ) 
     {
-        TRACE_ERROR_POSITION();
-        TEST_INFO("Error opening test file");
+        SP_TEST_INFO("Error opening test file");
         return 1;
     }
     
@@ -29,8 +28,7 @@ int main()
             {
                 if ( csvReader.starting_line != 1)
                 {
-                    TRACE_ERROR_POSITION();
-                    TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 1);
+                    SP_TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 1);
                     return 1;
                 }
 
@@ -40,8 +38,7 @@ int main()
             {
                 if ( csvReader.starting_line != 6)
                 {
-                    TRACE_ERROR_POSITION();
-                    TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 6);
+                    SP_TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 6);
                     return 1;
                 }
                 
@@ -51,8 +48,7 @@ int main()
             {
                 if ( csvReader.starting_line != 11)
                 {
-                    TRACE_ERROR_POSITION();
-                    TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 11);
+                    SP_TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 11);
                     return 1;
                 }
                 
@@ -62,8 +58,7 @@ int main()
             {
                 if ( csvReader.starting_line != 13)
                 {
-                    TRACE_ERROR_POSITION();
-                    TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 13);
+                    SP_TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 13);
                     return 1;
                 }
                 
@@ -73,8 +68,7 @@ int main()
             {
                 if ( csvReader.starting_line != 14)
                 {
-                    TRACE_ERROR_POSITION();
-                    TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 14);
+                    SP_TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 14);
                     return 1;
                 }
                 
@@ -84,16 +78,14 @@ int main()
             {
                 if ( csvReader.starting_line != 15)
                 {
-                    TRACE_ERROR_POSITION();
-                    TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 15);
+                    SP_TEST_INFO("Error: computed starting_line %d differs from expected one %ld ",csvReader.starting_line, 15);
                     return 1;
                 }
                 
             }
             default:
             {
-                TRACE_ERROR_POSITION();
-                TEST_INFO("Error: entry_counter is not expected (%d)",entry_counter);
+                SP_TEST_INFO("Error: entry_counter is not expected (%d)",entry_counter);
                 return 1;
             }
 

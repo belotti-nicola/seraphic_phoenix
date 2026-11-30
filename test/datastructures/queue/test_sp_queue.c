@@ -1,5 +1,6 @@
 #include "internal/datastructures/sp_queue.h"
-#include "internal/sp_utils.h"
+
+#include "test_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -16,20 +17,20 @@ int main()
     sp_queue_t q;
     if ( sp_queue_setup(&q,buffer,BUFFER_SIZE) == false )
     {
-        TEST_ERROR("Error setting Queue.");
+        SP_TEST_ERROR("Error setting Queue.");
         return 1;
     }
 
     if ( sp_queue_push(&q,TEST,strlen(TEST)) == false )
     {
-        TEST_ERROR("Error setting Queue.");
+        SP_TEST_ERROR("Error setting Queue.");
         return 1;
     }
 
     uint8_t check_this[BUFFER_SIZE];
     if ( sp_queue_pop(&q,check_this,strlen(TEST)) == false )
     {
-        TEST_ERROR("Error setting Queue.");
+        SP_TEST_ERROR("Error setting Queue.");
         return 1;
     }
 
@@ -37,10 +38,11 @@ int main()
     {
         if ( check_this[i] != TEST[i] )
         {
-            TEST_ERROR("Error setting Queue.");
+            SP_TEST_ERROR("Error setting Queue.");
             return 1;
         }
     }
 
+    SP_TEST_INFO("Test success");
     return 0;
 }

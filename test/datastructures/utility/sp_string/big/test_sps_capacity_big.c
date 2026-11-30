@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 
@@ -21,7 +21,7 @@ int main()
 
     if ( computed_size != expected_size )
     {
-        TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
+        SP_TEST_ERROR("Computed size(%ld) differs from expected one(%ld)",computed_size,expected_size);
         return 1;
     }
 
@@ -32,9 +32,9 @@ int main()
 
         if ( computed_c != expected_c )
         {
-            TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
-            TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
-            TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
+            SP_TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
             return 1;
         }
     }

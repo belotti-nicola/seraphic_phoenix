@@ -1,6 +1,7 @@
 #include "internal/datastructures/utility/futex.h"
+
 #include "test_utils.h"
-#include "internal/sp_utils.h"
+#include "internal/sp_utils/sp_utils.h"
 
 #include <pthread.h>
 #include <stdatomic.h>
@@ -51,8 +52,7 @@ int main()
     err = pthread_create(&waiter,NULL,thread_waiter,&futex);
     if ( err != 0 )
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("Waiter thread error (%d).",err);
+        SP_TEST_ERROR("Waiter thread error (%d).",err);
         return 1;
     }
 
@@ -60,8 +60,7 @@ int main()
     err = pthread_create(&waker,NULL,thread_waker,&futex);
     if ( err != 0 )
     {
-        TRACE_ERROR_POSITION();
-        TEST_ERROR("Waker thread error(%d).",err);
+        SP_TEST_ERROR("Waker thread error(%d).",err);
         return 1;
     }
 

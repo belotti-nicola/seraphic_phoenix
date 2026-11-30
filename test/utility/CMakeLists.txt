@@ -12,5 +12,9 @@ add_library(sp_test_utils STATIC
 
 add_library(sp::test_utils ALIAS sp_test_utils)
 
-target_include_directories(sp_test_utils PUBLIC include)
-target_compile_features(sp_test_utils PUBLIC c_std_99)
+target_include_directories(sp_test_utils
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+        ${CMAKE_SOURCE_DIR}/include/internal/sp_utils
+)

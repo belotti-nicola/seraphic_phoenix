@@ -1,5 +1,5 @@
 #include "internal/datastructures/utility/sp_string.h"
-#include "internal/sp_utils.h"
+#include "test_utils.h"
 
 #include <string.h>
 #include <stdbool.h>
@@ -24,7 +24,7 @@ int main()
 
     if ( original_size != cloned_size )
     {
-        TEST_ERROR("Cloned size(%ld) differs from original size(%ld)",cloned_size,original_size);
+        SP_TEST_ERROR("Cloned size(%ld) differs from original size(%ld)",cloned_size,original_size);
         return 1;
     }
 
@@ -35,16 +35,16 @@ int main()
 
         if ( original_c != cloned_c )
         {
-            TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
-            TEST_ERROR("Computed: %02X", (unsigned char)original_c);
-            TEST_ERROR("Expected: %02X", (unsigned char)cloned_c);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed: %02X", (unsigned char)original_c);
+            SP_TEST_ERROR("Expected: %02X", (unsigned char)cloned_c);
             return 1;
         }
     }
 
     if ( cloned.heap_string.heap[ BIG_STRING_SIZE - 1 ] != '\0' )
     {
-        TEST_ERROR("Termination char is not present!");
+        SP_TEST_ERROR("Termination char is not present!");
         return 1;
     }
 
