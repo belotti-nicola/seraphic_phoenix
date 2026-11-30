@@ -728,7 +728,7 @@ size_t spss_replace_all(sp_string_t *s, const char *from, const char *to)
     if ( spss_length(s) == 0 ) return 0;
 
     size_t old_len  = spss_length(s);
-    size_t counter  = spss_find(s,from);
+    size_t counter  = spss_count(s,from);
     size_t from_len = strlen(from);
     size_t to_len   = strlen(to);
     
@@ -741,7 +741,7 @@ size_t spss_replace_all(sp_string_t *s, const char *from, const char *to)
     sp_string_t out = spss_create("");
     if ( spss_ensure_capacity(&out, new_len) == false ) return 0;
     
-    const char *p = from;
+    const char *p = buffer;
     const char *hit;
     while ( (hit = strstr(p, from)) != NULL )
     {

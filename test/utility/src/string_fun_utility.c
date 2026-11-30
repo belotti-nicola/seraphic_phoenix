@@ -40,3 +40,25 @@ size_t naive_find(const char *haystack, const char *needle)
     return naive_find_with_len(haystack,haystack_len,
                                needle, needle_len);
 }
+
+size_t naive_count(const char *src, const char *s)
+{
+    if ( src == NULL || s == NULL ) return 0;
+
+    size_t s_len = strlen(s);
+    
+    size_t counter = 0;
+    
+    char  *curr = (char *)src; 
+    
+    size_t pos = naive_find(curr,s);
+    while ( pos != SIZE_MAX )
+    {
+        counter++;
+        curr += pos + s_len;
+
+        pos = naive_find(curr,s);
+    }
+
+    return counter;
+}

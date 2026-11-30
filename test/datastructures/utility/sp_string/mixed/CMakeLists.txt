@@ -28,6 +28,11 @@ add_seraphic_phoenix_test(
     test_sps_replace.c
 )
 
+add_seraphic_phoenix_test(
+    TestSPStringReplaceAll
+    test_sps_replace_all.c
+)
+
 
 
 set(TEST_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")

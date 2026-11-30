@@ -25,7 +25,3 @@ Stream buffer:
 
 sp_csvreader
     use sp_string (care to tests.) or simple with drop policy
-
-
-Remove test iteration with malloc
-/home/nicola/Projects/seraphic_phoenix/test/datastructures/utility/sp_string/mixed/test_sps_erase.c
