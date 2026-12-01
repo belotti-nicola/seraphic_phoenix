@@ -19,6 +19,11 @@ add_seraphic_phoenix_test(
 )
 
 add_seraphic_phoenix_test(
+    TestSPStringFindFrom
+    test_sps_find_from.c
+)
+
+add_seraphic_phoenix_test(
     TestSPStringEquals
     test_sps_equals.c
 )
@@ -31,6 +36,26 @@ add_seraphic_phoenix_test(
 add_seraphic_phoenix_test(
     TestSPStringReplaceAll
     test_sps_replace_all.c
+)
+
+add_seraphic_phoenix_test(
+    TestSPStringContains
+    test_sps_contains.c
+)
+
+add_seraphic_phoenix_test(
+    TestSPStringCount
+    test_sps_count.c
+)
+
+add_seraphic_phoenix_test(
+    TestSPStringStartsWith
+    test_sps_starts_with.c
+)
+
+add_seraphic_phoenix_test(
+    TestSPStringEndsWith
+    test_sps_ends_with.c
 )
 
 

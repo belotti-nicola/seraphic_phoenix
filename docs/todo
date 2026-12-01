@@ -4,7 +4,6 @@ Next developments:
 2. Arena allocators
 3. HashMap (static vs incrementable)
 4. build sources build test recompile all ...
-5. test/utils should include sp_utils macros
 
 Never too late to:
     - Docs
@@ -15,8 +14,10 @@ amalgamation:
     ADD: release version in .h dump.
 
 sp_string 
+    introduce size bit for generic error (pretty always: malloc failure)
     out-param for returns (so we can differ from OOM from empty string)
     warnings for unused returns
+    check buffers equality b4 and after
 
 Stream buffer:
 - schedule better SPINS

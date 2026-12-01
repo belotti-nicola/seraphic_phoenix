@@ -850,7 +850,11 @@ size_t spss_find_from(const sp_string_t *s, const char *needle, size_t start)
 
     sp_string_t tmp = spss_substring(s,start,substr_size);
 
-    return spss_find(&tmp,needle);
+    size_t retVal = spss_find(&tmp,needle);
+
+    spss_destroy(&tmp);
+
+    return retVal;
 }
 
 size_t spss_find_char(const sp_string_t *s, char c)
