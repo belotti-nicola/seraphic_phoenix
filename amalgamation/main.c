@@ -10,6 +10,8 @@ int main()
 
 	sp_rb_setup(&rb,buffer,256);
 
+	SP_TRACE_MSG("Amalgamation version %s",sp_version());
+
 	SP_TRACE_MSG("%s terminated",__FILE__);
 
 	return 0;

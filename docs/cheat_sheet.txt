@@ -1,0 +1,2 @@
+echo '#include "internal/datastructures/sp_string/sp_string_core.h"' > /tmp/check.c
+gcc -Wall -Wextra -fsyntax-only -I ../../../include /tmp/check.c

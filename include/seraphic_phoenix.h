@@ -3,6 +3,7 @@
 
 #include "internal/formats/formats.h"
 #include "internal/datastructures/datastructures.h"
+#include "internal/sp_version.h"
 
 
 #endif

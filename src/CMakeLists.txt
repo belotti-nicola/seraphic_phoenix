@@ -1,4 +1,5 @@
 add_library(seraphic_phoenix STATIC
+    sp_version.c
     datastructures/sp_queue.c
     datastructures/sp_ring_buffer.c
     datastructures/cas/mpsc_stream_buffer.c

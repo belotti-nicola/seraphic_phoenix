@@ -1,1 +1,4 @@
 1.0.0
+    sp_string
+    sp_string_view
+    csv_reader_t

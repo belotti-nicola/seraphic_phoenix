@@ -10,9 +10,11 @@ SOURCE_FILES = [
     "datastructures/cas/mpsc_stream_buffer.c",
     
     "formats/sp_csvreader.c",
+    "sp_version.c"
 ]
 
 HEADER_FILES = [
+    "sp_version.h",
     "sp_utils/sp_utils.h",
 
     "datastructures/utility/futex.h",
