@@ -2,11 +2,9 @@ import os
 import re
 
 SOURCE_FILES = [
-    "utils/sp_utils.c",
-    
     "datastructures/utility/futex.c",
     "datastructures/utility/safe_linear_buffer.c",
-    "datastructures/utility/sp_string.c",
+    "datastructures/sp_string/sp_string_core.c",
     "datastructures/sp_queue.c",
     "datastructures/sp_ring_buffer.c",
     "datastructures/cas/mpsc_stream_buffer.c",
@@ -15,11 +13,11 @@ SOURCE_FILES = [
 ]
 
 HEADER_FILES = [
-    "sp_utils.h",
+    "sp_utils/sp_utils.h",
 
     "datastructures/utility/futex.h",
     "datastructures/utility/safe_linear_buffer.h",
-    "datastructures/utility/sp_string.h",
+    "datastructures/sp_string/sp_string_core.h",
     "datastructures/sp_queue.h",
     "datastructures/sp_ring_buffer.h",
     "datastructures/cas/mpsc_stream_buffer.h",

@@ -3,7 +3,7 @@ Next developments:
 1. Vectors (static vs incrementable)
 2. Arena allocators
 3. HashMap (static vs incrementable)
-4. build sources build test recompile all ...
+4. buildtest recompileall fullbuild buildsources...
 
 Never too late to:
     - Docs
@@ -18,6 +18,7 @@ sp_string
     out-param for returns (so we can differ from OOM from empty string)
     warnings for unused returns
     check buffers equality b4 and after
+    move it to datastructures and umbrella it
 
 Stream buffer:
 - schedule better SPINS
@@ -26,3 +27,19 @@ Stream buffer:
 
 sp_csvreader
     use sp_string (care to tests.) or simple with drop policy
+
+
+
+
+gcc -fsyntax-only -I include check_sp_string_core.c
+cmake:
+set(SP_STRING_HEADERS sp_string_types.h sp_string_core.h sp_string_search.h)
+
+foreach(h IN LISTS SP_STRING_HEADERS)
+    string(REPLACE "." "_" name "${h}")
+    file(WRITE "${CMAKE_BINARY_DIR}/hdrcheck/${name}.c" "#include \"${h}\"\n")
+    list(APPEND CHECK_SOURCES "${CMAKE_BINARY_DIR}/hdrcheck/${name}.c")
+endforeach()
+
+add_library(sp_string_hdrcheck OBJECT ${CHECK_SOURCES})
+target_link_libraries(sp_string_hdrcheck PRIVATE sp_string)

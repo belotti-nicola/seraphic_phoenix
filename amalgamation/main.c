@@ -2,7 +2,7 @@
 
 int main()
 {
-	// just some useless code to test 
+	// just some useless code to test amalgamation full process
 
 	uint8_t buffer[256] = {0};
 
@@ -10,7 +10,7 @@ int main()
 
 	sp_rb_setup(&rb,buffer,256);
 
-	SP_TEST_ERROR("ok");
+	SP_TRACE_MSG("%s terminated",__FILE__);
 
 	return 0;
 }

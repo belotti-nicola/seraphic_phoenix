@@ -4,7 +4,8 @@ add_library(seraphic_phoenix STATIC
     datastructures/cas/mpsc_stream_buffer.c
     datastructures/utility/futex.c
     datastructures/utility/safe_linear_buffer.c
-    datastructures/utility/sp_string.c
+    datastructures/sp_string/sp_string_core.c
+    datastructures/sp_string/sp_string_view.c
     formats/sp_csvreader.c
 )
 

@@ -3,13 +3,15 @@
 
 #include "test_utils.h"
 
+#define BUFF_SIZE 128
+
 int main()
 {
-    char buff[128] = {0};
+    char buff[BUFF_SIZE] = {0};
 
     sp_csvreader_t csvReader = {0};
     
-    get_executable_directory(buff,128);
+    get_executable_directory(buff,BUFF_SIZE);
     strcat(buff,"/test_data/sp_simple_test.csv");
 
     if(sp_csvreader_open(&csvReader,buff) == false)

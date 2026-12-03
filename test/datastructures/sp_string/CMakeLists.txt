@@ -1,0 +1,2 @@
+add_subdirectory(sp_string_core)
+add_subdirectory(sp_string_view)
