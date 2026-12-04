@@ -1,0 +1,32 @@
+COMMAND:
+
+include-what-you-use <FILE>
+
+
+include-what-you-use main_ok.c
+
+(main_ok.c has correct #includes/fwd-decls)
+
+
+include-what-you-use main_ko.c
+
+main_ko.c should add these lines:
+
+main_ko.c should these lines:
+- #include <stddef.h>  // lines 1-1
+
+The full include-list for main_ko.c:
+---
+
+
+*************************************************************************
+
+cmake:
+
+1)
+cmake -S build -DCMAKE_CXX_INCLUDE_WHAT_YOU_USE=include-what-you-use 
+cd build && iwyu_tool.py -p .
+
+2) 
+cmake -B build -DCMAKE_C_INCLUDE_WHAT_YOU_USE="include-what-you-use;-Xiwyu;"
+cd build && make

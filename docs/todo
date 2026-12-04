@@ -3,7 +3,9 @@ Next developments:
 1. Vectors (static vs incrementable)
 2. Arena allocators
 3. HashMap (static vs incrementable)
-4. buildtest recompileall fullbuild buildsources...
+4. buildtest recompileall fullbuild buildsources iwyu...
+5. version + amalgamation
+6. test utils built with SP
 
 Never too late to:
     - Docs

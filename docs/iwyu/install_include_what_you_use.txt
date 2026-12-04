@@ -1,0 +1,4 @@
+ 1099  echo >> /home/<user>/.bashrc
+ 1100  echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /home/<user>/.bashrc
+ 1101  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+ 1102  brew install include-what-you-use

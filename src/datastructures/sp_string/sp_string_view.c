@@ -37,8 +37,23 @@ sp_string_view_t spsv_slice(const sp_string_t *s, size_t start, size_t len)
 sp_string_view_t spsv_view_cstr(const char *c)
 {
     sp_string_view_t retVal;
+    if ( c == NULL ) return retVal;
 
-    return retVal;
+    size_t n = strlen(c);
+
+    return spsv_view_ncstr(c,n);
+}
+
+sp_string_view_t spsv_view_ncstr(const char *c, size_t n)
+{
+    sp_string_view_t view;
+
+    if ( c == NULL ) return view;
+
+    view.len = n;
+    view.ptr = c;
+
+    return view;
 }
 
 bool spsv_view_equals(sp_string_view_t a, sp_string_view_t b)
