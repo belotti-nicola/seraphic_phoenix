@@ -1,5 +1,4 @@
 #include "seraphic_phoenix.h"
-#include "internal/sp_utils/sp_utils.h"
 
 #include "test_utils.h"
 

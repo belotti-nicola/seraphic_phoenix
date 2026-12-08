@@ -17,12 +17,9 @@ set_target_properties(sp_string PROPERTIES
 target_sources(seraphic_phoenix PRIVATE $<TARGET_OBJECTS:sp_string>)
 
 target_compile_options(sp_string PRIVATE
-    $<$<OR:$<C_COMPILER_ID:GNU>,$<C_COMPILER_ID:Clang>,$<C_COMPILER_ID:AppleClang>>:
-        -Wall
-        -Wextra
-        -Wpedantic
-    >
-    $<$<C_COMPILER_ID:MSVC>:/W4>
+    -Wall
+    -Wextra
+    -Wpedantic
 )
 
 add_header_check(sp_string)

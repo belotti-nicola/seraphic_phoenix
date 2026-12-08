@@ -2,6 +2,8 @@ import os
 import re
 
 SOURCE_FILES = [
+    "logger/logger.c",
+
     "datastructures/utility/futex.c",
     "datastructures/utility/safe_linear_buffer.c",
     "datastructures/sp_string/sp_string_core.c",
@@ -10,12 +12,12 @@ SOURCE_FILES = [
     "datastructures/cas/mpsc_stream_buffer.c",
     
     "formats/sp_csvreader.c",
-    "sp_version.c"
+    "sp_version.c",
 ]
 
 HEADER_FILES = [
+    "logger/logger.h",
     "sp_version.h",
-    "sp_utils/sp_utils.h",
 
     "datastructures/utility/futex.h",
     "datastructures/utility/safe_linear_buffer.h",

@@ -1,7 +1,5 @@
 #include <string_allocator.h>
 
-#include "sp_utils.h"
-
 #define GEN_SAME_TOKEN     "GEN_SAME"
 #define GEN_ALPHA_TOKEN    "GEN_ALPHA"
 #define GEN_DIGITS_TOKEN   "GEN_DIGITS"

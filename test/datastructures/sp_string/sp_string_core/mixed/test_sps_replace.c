@@ -2,7 +2,6 @@
 
 #include "string_allocator.h"
 
-#include "internal/sp_utils/sp_utils.h"
 #include "internal/formats/sp_csvreader.h"
 #include "internal/datastructures/sp_string/sp_string_core.h"
 

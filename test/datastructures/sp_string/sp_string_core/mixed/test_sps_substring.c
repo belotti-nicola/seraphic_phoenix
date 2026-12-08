@@ -1,5 +1,4 @@
 #include "internal/datastructures/sp_string/sp_string_core.h"
-#include "internal/sp_utils/sp_utils.h"
 
 #include "test_utils.h"
 

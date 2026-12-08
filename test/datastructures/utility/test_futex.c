@@ -1,7 +1,6 @@
 #include "internal/datastructures/utility/futex.h"
 
 #include "test_utils.h"
-#include "internal/sp_utils/sp_utils.h"
 
 #include <pthread.h>
 #include <stdatomic.h>
