@@ -76,7 +76,6 @@ int main()
 
         bool computed = spss_ends_with(&string,suffix);
 
-        char *original_offset = original + strlen(original) - strlen(suffix);
         bool expected = ( naive_find(original,suffix) == 0 );
         if (  computed != expected )
         {

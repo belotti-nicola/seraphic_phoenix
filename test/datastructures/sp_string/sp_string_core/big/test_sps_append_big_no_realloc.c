@@ -41,14 +41,14 @@ int main()
     }
 
     size_t prefix_size = BIG_STRING_SIZE ;
-    for ( int i = 0 ; i < prefix_size - 1 ; i++)
+    for ( size_t i = 0 ; i < prefix_size - 1 ; i++)
     {   
         char computed_c = string.heap_string.heap[ i ];
         char expected_c = big_buffer[i];
 
         if ( computed_c != expected_c )
         {
-            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %ld.",i);
             SP_TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
             SP_TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
             return 1;
@@ -56,14 +56,14 @@ int main()
     }
     
     size_t suffix_size = strlen(SUFFIX) ;
-    for ( int i = 0 ; i < suffix_size - 1 ; i++)
+    for ( size_t i = 0 ; i < suffix_size - 1 ; i++)
     {   
         char computed_c = string.heap_string.heap[ i ];
         char expected_c = big_buffer[i];
 
         if ( computed_c != expected_c )
         {
-            SP_TEST_ERROR("Computed char is different from expected one at iteration %d.",i);
+            SP_TEST_ERROR("Computed char is different from expected one at iteration %ld.",i);
             SP_TEST_ERROR("Computed: %02X", (unsigned char)computed_c);
             SP_TEST_ERROR("Expected: %02X", (unsigned char)expected_c);
             return 1;

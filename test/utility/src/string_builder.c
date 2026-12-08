@@ -27,7 +27,7 @@ bool string_builder_add(string_builder_t *encoder, gen_kind_t kind, uint64_t see
     size_t offset = encoder->current_size;
     char  *buffer = encoder->buffer + offset;
 
-    for ( int i = 0 ; i < n ; i++)
+    for ( size_t i = 0 ; i < n ; i++)
     {
         switch( kind )
         {
@@ -102,7 +102,7 @@ bool string_builder_recipe(string_builder_t *encoder, recipe_t *recipe)
         return false;
     }
 
-    for ( int i = 0 ; i < recipe->entries ; i++ )
+    for ( size_t i = 0 ; i < recipe->entries ; i++ )
     {
         gen_kind_t gen_kind = recipe->gen_token[ i ];
         size_t     gen_size = recipe->gen_size[  i ];

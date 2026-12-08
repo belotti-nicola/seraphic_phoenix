@@ -11,7 +11,6 @@
 
 int main()
 {
-    bool exit_code;
     uint8_t buffer[BUFFER_SIZE] = {0};
 
     sp_queue_t q;
@@ -21,7 +20,7 @@ int main()
         return 1;
     }
 
-    if ( sp_queue_push(&q,TEST,strlen(TEST)) == false )
+    if ( sp_queue_push(&q,(uint8_t *)TEST,strlen(TEST)) == false )
     {
         SP_TEST_ERROR("Error setting Queue.");
         return 1;
@@ -34,7 +33,7 @@ int main()
         return 1;
     }
 
-    for (int i = 0 ; i < strlen(TEST) ; i++ )
+    for (size_t i = 0 ; i < strlen(TEST) ; i++ )
     {
         if ( check_this[i] != TEST[i] )
         {

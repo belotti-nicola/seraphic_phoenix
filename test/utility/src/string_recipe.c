@@ -9,7 +9,7 @@ size_t string_recipe_expected_size( recipe_t *recipe )
     size_t curr_size = recipe->entries;
     size_t counter   = 0;
 
-    for ( int i = 0 ; i < curr_size ; i++ )
+    for ( size_t i = 0 ; i < curr_size ; i++ )
     {
         counter += recipe->gen_size[ i ];
     }

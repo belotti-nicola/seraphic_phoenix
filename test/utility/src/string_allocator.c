@@ -24,7 +24,7 @@ char *string_nallocator(const char *pattern, size_t pattern_size)
     
     int  token = 0;
     bool token_parsing = true; 
-    for( int i = 0 ; i < pattern_size ;  )
+    for( size_t i = 0 ; i < pattern_size ;  )
     {
         const char *curr =  pattern + i;
         if ( token >=  MAX_RECIPE_LEN ) break;

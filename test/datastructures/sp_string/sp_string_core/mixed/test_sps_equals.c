@@ -39,9 +39,9 @@ bool load_test_from_csv(sp_csvreader_t*reader, data_t *test)
         return false;
     }
 
-    for ( int i = 0 ; i < recipe_len ; i++)
+    for ( size_t i = 0 ; i < recipe_len ; i++)
     {
-        int offset = i * 2;
+        size_t offset = i * 2;
 
         gen_kind_t tmp_kind;
         int        tmp_int;

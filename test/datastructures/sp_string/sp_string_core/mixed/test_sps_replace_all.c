@@ -25,13 +25,13 @@ bool check_replace_done(const char *original, const char *computed, const char *
 
     if ( pos > 0 )
     {
-        for ( int i = 0 ; i < pos ; i++ )
+        for ( size_t i = 0 ; i < pos ; i++ )
         {
             char computed_c  = computed[ i ];
             char expected_c  = original[ i ];
             if ( computed_c != expected_c )
             {
-                SP_TEST_ERROR("Error checking left bytes (%d)",i);
+                SP_TEST_ERROR("Error checking left bytes (%ld)",i);
                 SP_TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
                 SP_TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
                 return false;
@@ -39,13 +39,13 @@ bool check_replace_done(const char *original, const char *computed, const char *
         }
     }
 
-    for ( int i = 0 ; i < to_len ; i++ )
+    for ( size_t i = 0 ; i < to_len ; i++ )
     {
         char computed_c  = computed[ i + pos ];
         char expected_c  = to[ i ];
         if ( computed_c != expected_c )
         {
-            SP_TEST_ERROR("Error checking replaced bytes (%d)",i);
+            SP_TEST_ERROR("Error checking replaced bytes (%ld)",i);
             SP_TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
             SP_TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
             return false;
@@ -55,13 +55,13 @@ bool check_replace_done(const char *original, const char *computed, const char *
     if ( pos + to_len < orig_len )
     {
         size_t max = strlen(computed) - to_len - pos;
-        for ( int i = 0 ; i < max ; i++ )
+        for ( size_t i = 0 ; i < max ; i++ )
         {
             char computed_c  = computed[ pos + to_len   + i];
             char expected_c  = original[ pos + from_len + i];
             if ( computed_c != expected_c )
             {
-                SP_TEST_ERROR("Error checking right bytes (%d)",i);
+                SP_TEST_ERROR("Error checking right bytes (%ld)",i);
                 SP_TEST_ERROR("Computed char: %c %02x",computed_c,(unsigned char)computed_c);
                 SP_TEST_ERROR("Expected char: %c %02x",expected_c,(unsigned char)expected_c);
                 return false;
@@ -138,8 +138,8 @@ int main()
 
         const char *computed = spss_cstr(&string);
 
-        int original_i = 0;
-        int computed_i = 0;
+        size_t original_i = 0;
+        size_t computed_i = 0;
         for ( ; original_i < original_len ; )
         {
             char *ptr  = original + original_i ;

@@ -7,7 +7,6 @@
 
 int main()
 {
-    bool exit_code;
     uint8_t buffer[BUFFER_SIZE] = {0};
 
     ring_buffer rb;

@@ -102,11 +102,6 @@ int files_counter_impl(const char* path, const char *calling_file)
     return count;
 }
 
-int compute_test_current_dir_impl(char* out, size_t out_size)
-{
-    
-}
-
 void sleep_ms_impl(int value_ms)
 {
     usleep(value_ms * 1000);
@@ -167,17 +162,20 @@ long count_rows_across_files_impl(const char *dir_path, const char *prefix)
 
 bool STRING_TO_INT_impl(char *s, int *value)
 {
-    if(s == NULL) return false;
+    if( s == NULL || value == NULL ) return false;
 
-    int tmp;
+    long tmp;
     if (strncmp(s, "0x", 2) == 0 || strncmp(s, "0X", 2) == 0)
         tmp = (int)strtol(s, NULL, 16);
     else
         tmp = (int)strtol(s, NULL, 10);
 
-    if ( tmp == UINT_MAX ) return false;
+    if (tmp < INT_MIN || tmp > INT_MAX) 
+    {
+        return false;
+    }
 
-    *value = tmp;
+    *value = (int)tmp;
     return true;
 }
 

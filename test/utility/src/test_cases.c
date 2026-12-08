@@ -27,7 +27,8 @@ bool test_cases_add(test_cases_t *test_cases, void *test)
     size_t curr_size  = test_cases->size;
     size_t entry_size = test_cases->entry_size;
 
-    void *ptr         = test_cases->data + curr_size * entry_size ;
+    test_cases_t *target = (test_cases_t *)test_cases->data;
+    test_cases_t *ptr    = target + curr_size * entry_size ;
 
     if ( curr_size >= max_size ) return false;
 
@@ -49,8 +50,9 @@ void *test_cases_next(test_cases_t *test_cases)
     size_t entry_size = test_cases->entry_size;
     size_t curr       = test_cases->curr;
 
-    size_t offset = curr * entry_size;
-    void *target  = test_cases->data + offset; 
+    size_t        offset = curr * entry_size;
+    test_cases_t  *start = (test_cases_t *)test_cases->data;
+    test_cases_t *target = start + offset; 
 
     test_cases->curr += 1;
 

@@ -16,10 +16,4 @@ set_target_properties(sp_string PROPERTIES
 
 target_sources(seraphic_phoenix PRIVATE $<TARGET_OBJECTS:sp_string>)
 
-target_compile_options(sp_string PRIVATE
-    -Wall
-    -Wextra
-    -Wpedantic
-)
-
 add_header_check(sp_string)

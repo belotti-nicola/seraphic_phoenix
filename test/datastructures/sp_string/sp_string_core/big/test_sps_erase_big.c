@@ -70,13 +70,13 @@ static char *make_buf(size_t n)
     for ( size_t i = 0; i < n; i++ ) b[i] = (char)('a' + (i % 26));
     b[n] = '\0';
     return b;
-};
+}
 
 int main()
 {
     size_t ERASE_CASES_LEN = sizeof( ERASE_CASES ) / sizeof( erase_case_t );
 
-    for ( int i = 0 ; i < ERASE_CASES_LEN ; i ++ )
+    for ( size_t i = 0 ; i < ERASE_CASES_LEN ; i ++ )
     {
         size_t dim = ERASE_CASES[ i ].buf_size;
         size_t pos = ERASE_CASES[ i ].pos;
@@ -93,7 +93,7 @@ int main()
 
         if ( computed_res != expected_res )
         {
-            SP_TEST_ERROR("Error at iteration %d : spss_erase exit code (%s) differs from expected one (%s)",
+            SP_TEST_ERROR("Error at iteration %ld : spss_erase exit code (%s) differs from expected one (%s)",
                 i,
                 computed_res ? "true" : "false",
                 expected_res ? "true" : "false" );
@@ -105,7 +105,7 @@ int main()
 
         free(buf);
 
-        SP_TEST_INFO("Test case %d: success.",i);
+        SP_TEST_INFO("Test case %ld: success.",i);
     }
 
     return 0;

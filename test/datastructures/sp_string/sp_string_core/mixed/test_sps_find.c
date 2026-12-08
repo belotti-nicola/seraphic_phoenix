@@ -47,7 +47,7 @@ bool load_test_case_from_csv(sp_csvreader_t*reader, find_test_data_t *test)
     }
     recipe.entries = rec_size;
         
-    for ( int i = 0; i < rec_size * 2 ; i++)
+    for ( size_t i = 0; i < rec_size * 2 ; i++)
     {
         size_t curr  = i + 1;
         size_t index = i/2;

@@ -19,9 +19,8 @@ bool sp_queue_pop(sp_queue_t *q,uint8_t *out, size_t out_size)
 {
   if(q == NULL || out == NULL || out_size == 0) return false;
 
-  size_t  offset  = q->first_index;
-  uint8_t *target = q->safe_buffer.buffer + offset;
-  size_t      len = q->size;
+  size_t offset = q->first_index;
+  size_t    len = q->size;
   if( len > q->max_size ) return false;
 
   if ( sb_copy_out(&q->safe_buffer,offset,out,out_size) == false ) return false;
@@ -38,8 +37,7 @@ bool sp_queue_push(sp_queue_t *q, const uint8_t *out, size_t out_size)
 {
   if(q->size >= q->max_size) return false;
 
-  size_t   offset = q->last_index;
-  uint8_t *target = q->safe_buffer.buffer + offset;
+  size_t offset = q->last_index;
   
   if ( sb_copy_in(&q->safe_buffer,offset,out,out_size) == false ) return false;
   

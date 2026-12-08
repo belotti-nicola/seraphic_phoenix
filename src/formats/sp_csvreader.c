@@ -1,8 +1,8 @@
 #include "internal/formats/sp_csvreader.h"
 
-bool sp_csvreader_open(sp_csvreader_t*reader, const char *path)
+bool sp_csvreader_open(sp_csvreader_t* reader, const char *path)
 {
-    if(reader == NULL || reader->records == NULL) return false;
+    if(reader == NULL ) return false;
 
     FILE *ptr = fopen(path,"r");
     if(ptr == NULL) return false;

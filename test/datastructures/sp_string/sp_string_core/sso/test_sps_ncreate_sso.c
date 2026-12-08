@@ -18,7 +18,7 @@ int main()
         return 1;
     }
 
-    for ( int i = 0 ; i < expected_size ; i++)
+    for ( size_t i = 0 ; i < expected_size ; i++)
     {
         char computed_c = string_sso.stack_string.stack[ i ];
         char expected_c = SSO_BUFFER[i];

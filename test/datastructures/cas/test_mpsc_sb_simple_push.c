@@ -25,8 +25,7 @@ int main()
         return 1;
     }
 
-    const char test[] = TEST;
-    exit_code = sp_mpsc_sb_push(&sb,TEST,sizeof(TEST));
+    exit_code = sp_mpsc_sb_push(&sb,(uint8_t *)TEST,sizeof(TEST));
     if (exit_code == false)
     {
         SP_TEST_ERROR("sp_mpsc_sb_push failed");

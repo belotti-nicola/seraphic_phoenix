@@ -5,6 +5,8 @@
 
 size_t internal_compute_current_size(sp_mpsc_streambuffer *sb, size_t start, size_t end)
 {
+    if ( sb == NULL ) return 0;
+
     // since :
     //      1. consumers waits for producers work
     //      2. indices are growing numbers

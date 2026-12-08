@@ -578,8 +578,6 @@ bool spss_pop_front(sp_string_t *s)
 
     if ( size == 0 ) return false;
 
-    size_t new_size = size - 1;
-
     char *buf = spss_is_heap(s) ? s->heap_string.heap
                                 : s->stack_string.stack;
 
@@ -695,7 +693,7 @@ bool spss_erase(sp_string_t *s, size_t pos, size_t len)
     }
 
     size_t remaining_bytes = size - len;
-    for ( int i = 0 ; i < remaining_bytes ; i++ )
+    for ( size_t i = 0 ; i < remaining_bytes ; i++ )
     {
         char new_char = buffer[ pos + i + len ];
         buffer[ pos + i ] = new_char; 
@@ -764,13 +762,12 @@ bool spss_resize(sp_string_t *s, size_t new_len, char fill)
     if ( spss_capacity(s) == new_len ) return true;
 
     size_t old_cap = spss_capacity(s);
-    size_t old_len = spss_length(s);
 
     if ( new_len > old_cap )
     {
         if ( spss_ensure_capacity(s,new_len) == false ) return false;
 
-        for ( int i = 0 ; i < new_len ; i++ )
+        for ( size_t i = 0 ; i < new_len ; i++ )
         {
             spss_set_at(s,i,fill);
         } 
@@ -866,7 +863,7 @@ size_t spss_find_char(const sp_string_t *s, char c)
 
     size_t counter = 0;
 
-    for ( int i = 0 ; i < size ; i++ )
+    for ( size_t i = 0 ; i < size ; i++ )
     {
         if ( buffer[ i ] == c ) counter++;
     }
@@ -897,7 +894,7 @@ size_t spss_find_first_of(const sp_string_t *s, const char *charset)
 
     size_t retVal = SP_STRING_NPOS;
 
-    for ( int i = 0 ; i < size ; i++ )
+    for ( size_t i = 0 ; i < size ; i++ )
     {
         if ( strchr( charset, buffer[i] ))
         {

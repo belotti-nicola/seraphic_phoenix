@@ -10,5 +10,12 @@ target_include_directories(seraphic_phoenix
 
 target_link_libraries(seraphic_phoenix PRIVATE atomic)
 
+target_compile_options(seraphic_phoenix PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+
 add_subdirectory(datastructures)
 add_subdirectory(formats)

@@ -12,7 +12,7 @@ bool naive_equal(const char *s1, const char *s2)
 
     if ( s1_len != s2_len) return false;
 
-    for ( int i = 0 ; i < s1_len ; i++ )
+    for ( size_t i = 0 ; i < s1_len ; i++ )
     {
         if ( s1[i] != s2[i] ) return false;
     }
@@ -104,7 +104,7 @@ char *naive_find_last_ptr(const char *src, char c)
     char *retVal = NULL;
 
     size_t max = strlen(src);
-    for ( int i = 0 ; i < max ; i++ )
+    for ( size_t i = 0 ; i < max ; i++ )
     {
         char *tmp  = (char *)src + i; 
         if ( *tmp == c ) retVal = tmp;

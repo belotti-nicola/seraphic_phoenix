@@ -4,7 +4,7 @@
 
 sp_string_view_t spsv_view(const sp_string_t *s)
 {
-    sp_string_view_t retVal;
+    sp_string_view_t retVal = {0};
     if ( s == NULL ) return retVal;
 
     const char *buffer = spss_cstr(s);
@@ -18,7 +18,7 @@ sp_string_view_t spsv_view(const sp_string_t *s)
 
 sp_string_view_t spsv_slice(const sp_string_t *s, size_t start, size_t len)
 {
-    sp_string_view_t retVal;
+    sp_string_view_t retVal = {0};
     if ( s == NULL ) return retVal;
 
     const char *buffer = spss_cstr(s);
@@ -36,7 +36,7 @@ sp_string_view_t spsv_slice(const sp_string_t *s, size_t start, size_t len)
 
 sp_string_view_t spsv_view_cstr(const char *c)
 {
-    sp_string_view_t retVal;
+    sp_string_view_t retVal = {0};
     if ( c == NULL ) return retVal;
 
     size_t n = strlen(c);
@@ -46,7 +46,7 @@ sp_string_view_t spsv_view_cstr(const char *c)
 
 sp_string_view_t spsv_view_ncstr(const char *c, size_t n)
 {
-    sp_string_view_t view;
+    sp_string_view_t view = {0};
 
     if ( c == NULL ) return view;
 
@@ -66,7 +66,7 @@ bool spsv_view_equals(sp_string_view_t a, sp_string_view_t b)
     const char *a_ptr = a.ptr;
     const char *b_ptr = b.ptr;
 
-    for ( int i = 0 ; i < a_len ; i++ )
+    for ( size_t i = 0 ; i < a_len ; i++ )
     {
         if (  a_ptr[ i ] != b_ptr[ i ] )
         {
@@ -85,7 +85,7 @@ size_t spsv_view_find(sp_string_view_t haystack, sp_string_view_t needle)
     size_t      haystack_len = haystack.len;
     const char *haystack_ptr = haystack.ptr; 
 
-    for ( int i = 0 ; i < haystack_len ; i++ )
+    for ( size_t i = 0 ; i < haystack_len ; i++ )
     {
         if ( i + needle_len > haystack_len) break;
 
@@ -97,7 +97,7 @@ size_t spsv_view_find(sp_string_view_t haystack, sp_string_view_t needle)
         i += needle_len;
     }
 
-    return false;
+    return SIZE_MAX;
 }
 
 sp_string_t spsv_from_view(sp_string_view_t v)

@@ -44,7 +44,7 @@ int main()
     };
 
     size_t test_number = sizeof(nerase_data_test) / sizeof(nerase_data_t);
-    for ( int i = 0 ; i < test_number ; i++ )
+    for ( size_t i = 0 ; i < test_number ; i++ )
     {
         nerase_data_t current = nerase_data_test[i];
 
@@ -55,7 +55,7 @@ int main()
         char *buffer = string_allocator(recipe);
         if (  buffer == NULL )
         {
-            SP_TEST_ERROR("String allocator failed.");
+            SP_TEST_ERROR("String allocator failed at iteration %ld.",i);
             return 1;
         }
 
@@ -74,7 +74,7 @@ int main()
         size_t expected_size = test_compute_size_check(old_size,pos,len);
         if ( computed_size != expected_size )
         {
-            SP_TEST_ERROR("Error at iteration %d :: spss_erase :: length check fail.",i);
+            SP_TEST_ERROR("Error at iteration %ld :: spss_erase :: length check fail.",i);
             SP_TEST_ERROR("Computed %zu",computed_size);
             SP_TEST_ERROR("Expected %zu",expected_size);
             return 1;
@@ -84,15 +84,15 @@ int main()
         if ( pos > 0 ) before_bytes = pos;
         else           before_bytes = 0;
 
-        for ( int before_pos_i = 0 ; before_pos_i < before_bytes ; before_pos_i++ )
+        for ( size_t before_pos_i = 0 ; before_pos_i < before_bytes ; before_pos_i++ )
         {
             char computed = spss_at( &string, before_pos_i);
             char expected = spss_at( &cloned, before_pos_i);
 
             if ( computed != expected )
             {
-                SP_TEST_ERROR("Error for test sample %d",i);
-                SP_TEST_ERROR("Checking %d-th char (before pos)",before_pos_i);
+                SP_TEST_ERROR("Error for test sample %ld",i);
+                SP_TEST_ERROR("Checking %ld-th char (before pos)",before_pos_i);
                 SP_TEST_ERROR("Computed: %c (%02X)",computed,(unsigned char)computed);
                 SP_TEST_ERROR("Expected: %c (%02X)",expected,(unsigned char)expected);
                 SP_TEST_ERROR("len: %ld",len);
@@ -107,15 +107,15 @@ int main()
         if ( pos <=computed_size && len <=computed_size - pos) after_bytes =computed_size - pos - len;
         else                                           after_bytes = 0;
 
-        for ( int after_pos_i = 0 ; after_pos_i < after_bytes ; after_pos_i++ )
+        for ( size_t after_pos_i = 0 ; after_pos_i < after_bytes ; after_pos_i++ )
         {
             char computed = spss_at( &string, pos + after_pos_i      );
             char expected = spss_at( &cloned, pos + after_pos_i + len);
 
             if ( computed != expected )
             {
-                SP_TEST_ERROR("Error for test sample %d",i);
-                SP_TEST_ERROR("Checking char %d after pos",after_pos_i);
+                SP_TEST_ERROR("Error for test sample %ld",i);
+                SP_TEST_ERROR("Checking char %ld after pos",after_pos_i);
                 SP_TEST_ERROR("Computed: %c",computed);
                 SP_TEST_ERROR("Expected: %c",expected);
                 SP_TEST_ERROR("len: %ld",len);

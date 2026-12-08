@@ -32,7 +32,7 @@ int main()
     }
 
     size_t offset = 0;
-    for ( int i = 0 ; i < expected_size ; i++ )
+    for ( size_t i = 0 ; i < expected_size ; i++ )
     {
         if ( i <  BIG_BUFFER_SIZE - 1 ) offset = i;
         else                            offset = i - ( BIG_BUFFER_SIZE - 1 );
@@ -42,7 +42,7 @@ int main()
 
         if ( computed_char != expected_char)
         {
-            SP_TEST_ERROR("Unexpected char at iteration %d (offset %ld).",i,offset);
+            SP_TEST_ERROR("Unexpected char at iteration %ld (offset %ld).",i,offset);
             SP_TEST_ERROR("Expected: %02X ( ASCII '%c')", (unsigned char)expected_char,expected_char);
             SP_TEST_ERROR("Computed: %02X ( ASCII '%c')", (unsigned char)computed_char,computed_char);
 

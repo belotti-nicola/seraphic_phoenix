@@ -30,7 +30,6 @@ int main()
         return 1;
     }
 
-    bool res;
     while ( sp_csvreader_next(&reader) != false )
     {
         size_t iteration = reader.current - 1; // already nexted.

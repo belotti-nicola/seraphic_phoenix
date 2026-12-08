@@ -23,7 +23,7 @@ bool setup_test_cases(substring_case_t *substrings, size_t substring_cases)
 {   
     string_builder_t builder = {0};
 
-    for( int i = 0; i < substring_cases ; i++ )
+    for( size_t i = 0; i < substring_cases ; i++ )
     {
         recipe_t recipe = substrings[i].recipe;
         size_t expected_size = string_recipe_expected_size(&recipe) + 1;
@@ -33,13 +33,13 @@ bool setup_test_cases(substring_case_t *substrings, size_t substring_cases)
 
         if ( string_builder_init(&builder,ptr,expected_size) == false )
         {
-            SP_TEST_ERROR("Error at iteration %d: string_builder_init failed.",i);
+            SP_TEST_ERROR("Error at iteration %ld: string_builder_init failed.",i);
             return false;
         }
 
         if ( string_builder_recipe(&builder,&recipe) == false )
         {
-            SP_TEST_ERROR("Error at iteration %d: string_builder_recipe failed.",i);
+            SP_TEST_ERROR("Error at iteration %ld: string_builder_recipe failed.",i);
             return false;
         }
 
@@ -145,7 +145,6 @@ int main()
         char *buf  = substrings_cases[ i ].buf;
         size_t pos = substrings_cases[ i ].pos;
         size_t len = substrings_cases[ i ].len;
-        bool success = substrings_cases[ i ].expected_res;
 
         sp_string_t string = spss_create(buf);
 
