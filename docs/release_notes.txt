@@ -2,3 +2,7 @@
     sp_string
     sp_string_view
     csv_reader_t
+
+1.1.0
+    sp_string generic error when returning (OOM)
+    sp_mpsc_streambuffer -> sp_mpsc_streambuffer_t

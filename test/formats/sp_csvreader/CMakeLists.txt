@@ -8,12 +8,6 @@ add_custom_target(copy_sp_csvreader_test_data ALL
     COMMENT "Mirroring test data directory to build folder..."
 )
 
-# Assicura che i dati vengano copiati PRIMA di eseguire i test
-if(TARGET seraphic_phoenix_tests) # nome dell'eseguibile dei tuoi test
-    add_dependencies(seraphic_phoenix_tests copy_sp_csvreader_test_data)
-endif()
-
-
 add_seraphic_phoenix_test(TestCSVReaderInit       sp_init.c)
 add_seraphic_phoenix_test(TestCSVReaderSimpleTest sp_simple_test.c)
 add_seraphic_phoenix_test(TestCSVReaderCommented  sp_commented.c)

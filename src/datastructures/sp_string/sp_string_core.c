@@ -11,6 +11,22 @@ static inline bool spss_is_heap(const sp_string_t *s)
     return (s->size & SP_STRING_HEAP_FLAG) != 0;
 }
 
+static inline bool spss_generic_error(const sp_string_t *s)
+{
+    if ( s == NULL ) return true;
+
+    return (s->size & SP_STRING_GENERIC_FLAG ) != 0;
+}
+
+static inline sp_string_t spss_create_error_string()
+{
+    sp_string_t retVal = {0};
+
+    retVal.size = 0 | SP_STRING_GENERIC_FLAG;
+
+    return retVal;
+} 
+
 static inline bool spss_is_stack(const sp_string_t *s) 
 {
     if ( s == NULL ) return false;
@@ -95,11 +111,7 @@ static int spss_compare_mem(const char *a, size_t alen,
 
 sp_string_t spss_create(const char *buffer)
 {
-    if (buffer == NULL)
-    {
-        sp_string_t empty = {0};
-        return empty;
-    }
+    if (buffer == NULL) return spss_create_error_string();
 
     size_t size = strlen(buffer);
     return spss_ncreate(buffer, size);
@@ -107,12 +119,9 @@ sp_string_t spss_create(const char *buffer)
 
 sp_string_t spss_ncreate(const char *buffer, size_t buffer_size)
 {
-    sp_string_t retVal = {0};
+    if ( buffer == NULL || buffer_size == 0 ) return spss_create_error_string();
 
-    if ( buffer == NULL || buffer_size == 0 )
-    {
-        return retVal;
-    }
+    sp_string_t retVal = {0};
 
     if ( buffer_size < SP_SSO_SIZE )
     {
@@ -127,13 +136,7 @@ sp_string_t spss_ncreate(const char *buffer, size_t buffer_size)
     {
         // HEAP SCENARIO -- SIZE WILL BE FLAGGED
 
-        if ( spss_ensure_capacity(&retVal,buffer_size) == false )
-        {
-            retVal.stack_string.stack[0] = '\0';
-            retVal.size = 0;
-
-            return retVal;
-        }
+        if ( spss_ensure_capacity(&retVal,buffer_size) == false ) return spss_create_error_string();
         
         memcpy(retVal.heap_string.heap, buffer, buffer_size);
         
@@ -146,15 +149,7 @@ sp_string_t spss_ncreate(const char *buffer, size_t buffer_size)
 
 sp_string_t spss_clone(const sp_string_t *string)
 {
-    sp_string_t retVal = {0};
-
-    if ( string == NULL )
-    {
-        retVal.stack_string.stack[0] = '\0';
-        retVal.size = 0;
-
-        return retVal;
-    }
+    if ( string == NULL ) return spss_create_error_string();
 
     size_t size = spss_length(string);
     const char *extracted = spss_cstr(string);
@@ -184,7 +179,7 @@ size_t spss_length(const sp_string_t *string)
 {
     if ( string == NULL ) return 0;
 
-    return string->size & ~SP_STRING_HEAP_FLAG;
+    return string->size & ~SP_STRING_HEAP_FLAG & ~SP_STRING_GENERIC_FLAG;
 }
 
 size_t spss_capacity(const sp_string_t *string)
@@ -442,13 +437,11 @@ void spss_clear(sp_string_t *string)
 
 sp_string_t spss_substring(const sp_string_t *s, size_t start, size_t len)
 {
-    sp_string_t retVal = {0};
-
-    if ( s == NULL || len == 0 ) return retVal;
+    if ( s == NULL || len == 0 ) return spss_create_error_string();
 
     size_t current_size = spss_length(s);
 
-    if ( start > current_size ) return retVal;
+    if ( start > current_size ) return spss_create_error_string();
 
     const char *buffer = spss_cstr(s) + start ;
 
@@ -743,11 +736,22 @@ size_t spss_replace_all(sp_string_t *s, const char *from, const char *to)
     const char *hit;
     while ( (hit = strstr(p, from)) != NULL )
     {
-        spss_nappend_cstr(&out, p, (size_t)(hit - p));
-        spss_nappend_cstr(&out, to, to_len);
+        if ( spss_nappend_cstr(&out, p, (size_t)(hit - p)) == false )
+        {
+            break;
+        }
+
+        if ( spss_nappend_cstr(&out, to, to_len) == false ) 
+        {
+            break;
+        }
+
         p = hit + from_len;
     }
-    spss_nappend_cstr(&out, p, old_len - (size_t)(p - from)); 
+    if ( spss_nappend_cstr(&out, p, old_len - (size_t)(p - from)) == false )
+    {
+        
+    }
 
     spss_destroy(s);
     *s = out;

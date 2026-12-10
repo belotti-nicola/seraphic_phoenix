@@ -3,7 +3,7 @@
 #include <sched.h>
 #include <limits.h>
 
-size_t internal_compute_current_size(sp_mpsc_streambuffer *sb, size_t start, size_t end)
+size_t internal_compute_current_size(sp_mpsc_streambuffer_t *sb, size_t start, size_t end)
 {
     if ( sb == NULL ) return 0;
 
@@ -16,7 +16,7 @@ size_t internal_compute_current_size(sp_mpsc_streambuffer *sb, size_t start, siz
     return end - start;
 }
 
-bool sp_mpsc_sb_init(sp_mpsc_streambuffer *mpsc_sb, safe_buffer_t *safe_buffer)
+bool sp_mpsc_sb_init(sp_mpsc_streambuffer_t *mpsc_sb, safe_buffer_t *safe_buffer)
 {
     if (mpsc_sb == NULL || safe_buffer == NULL ) return false;
 
@@ -32,7 +32,7 @@ bool sp_mpsc_sb_init(sp_mpsc_streambuffer *mpsc_sb, safe_buffer_t *safe_buffer)
     return true;
 }
 
-bool sp_mpsc_sb_push(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size)
+bool sp_mpsc_sb_push(sp_mpsc_streambuffer_t *sb, uint8_t *buff, size_t buff_size)
 {
     if (sb == NULL || buff == NULL || buff_size == 0) return false;
 
@@ -111,7 +111,7 @@ bool sp_mpsc_sb_push(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size)
     return true;
 }
 
-bool sp_mpsc_sb_pop(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size)
+bool sp_mpsc_sb_pop(sp_mpsc_streambuffer_t *sb, uint8_t *buff, size_t buff_size)
 {
     if (sb == NULL || buff == NULL || buff_size == 0) return false;
 
@@ -167,7 +167,7 @@ bool sp_mpsc_sb_pop(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size)
     return true;
 }
 
-bool sp_mpsc_sb_peek(sp_mpsc_streambuffer *sb, uint8_t *out, size_t size)
+bool sp_mpsc_sb_peek(sp_mpsc_streambuffer_t *sb, uint8_t *out, size_t size)
 {
     if (  sb == NULL ) return false;
  
@@ -212,7 +212,7 @@ bool sp_mpsc_sb_peek(sp_mpsc_streambuffer *sb, uint8_t *out, size_t size)
     return true;
 }
 
-bool sp_mpsc_sb_advance(sp_mpsc_streambuffer *sb, size_t size)
+bool sp_mpsc_sb_advance(sp_mpsc_streambuffer_t *sb, size_t size)
 {
     if (  sb == NULL ) return false;
  

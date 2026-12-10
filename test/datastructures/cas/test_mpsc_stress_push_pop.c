@@ -14,7 +14,7 @@ void *consumer_function(void *arg)
 {
     bool pop_exit_code;
 
-    sp_mpsc_streambuffer *sb = (sp_mpsc_streambuffer *)arg;
+    sp_mpsc_streambuffer_t *sb = (sp_mpsc_streambuffer_t *)arg;
 
     uint8_t buff[MESSAGES_LEN] = {0};
 
@@ -35,7 +35,7 @@ void *producers_function(void *arg)
 {
     bool push_exit_code;
 
-    sp_mpsc_streambuffer *sb = (sp_mpsc_streambuffer *)arg;
+    sp_mpsc_streambuffer_t *sb = (sp_mpsc_streambuffer_t *)arg;
 
     uint8_t buff[MESSAGES_LEN] = {0};
     for ( int i = 0 ; i < MESSAGES_LEN ; i++ )
@@ -70,7 +70,7 @@ int main()
         return 1;
     }
     
-    sp_mpsc_streambuffer sb = {0};
+    sp_mpsc_streambuffer_t sb = {0};
     exit_code = sp_mpsc_sb_init(&sb,&safe_buffer);
     if (exit_code == false)
     {

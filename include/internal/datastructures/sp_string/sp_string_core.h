@@ -17,6 +17,10 @@
 #define SP_STRING_HEAP_FLAG (SIZE_MAX ^ (SIZE_MAX >> 1))
 
 // this define is used to signal
+// that spss returns failed
+#define SP_STRING_GENERIC_FLAG ((SIZE_MAX >> 1) ^ (SIZE_MAX >> 2))
+
+// this define is used to signal
 // that find or similiar functions failed.
 #define SP_STRING_NPOS SIZE_MAX
 

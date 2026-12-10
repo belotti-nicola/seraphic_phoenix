@@ -6,6 +6,8 @@ Next developments:
 4. buildtest recompileall fullbuild buildsources iwyu...
 5. version + amalgamation
 6. test utils built with SP
+7. split sp_string i more than one <.>.c
+8. OOM
 
 Never too late to:
     - Docs
@@ -14,6 +16,7 @@ Never too late to:
 amalgamation: 
     CARE: umbrella.h should not be included. x86 vs arm
     ADD: release version in .h dump.
+    visibility issues
 
 sp_string 
     introduce size bit for generic error (pretty always: malloc failure)
@@ -26,6 +29,8 @@ Stream buffer:
 - schedule better SPINS
 - EMPTY WRITING READY for slots -> producers won't compete each other
 - 0-copy
+- peek with size_t instead bool
+- mmap 
 
 sp_csvreader
     use sp_string (care to tests.) or simple with drop policy

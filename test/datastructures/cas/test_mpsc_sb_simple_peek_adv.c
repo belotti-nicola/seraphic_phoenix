@@ -17,7 +17,7 @@ int main()
         return 1;
     }
     
-    sp_mpsc_streambuffer sb;
+    sp_mpsc_streambuffer_t sb;
     exit_code = sp_mpsc_sb_init(&sb,&safe_buffer);
     if (exit_code == false)
     {

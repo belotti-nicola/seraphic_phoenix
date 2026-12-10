@@ -13,7 +13,7 @@
 #define CPU_PAUSE() _mm_pause()
 
 //16 BYTE ALIGNMENT TO ENSURE HARDWARE ATOMICITY
-typedef struct __attribute__((aligned(16))) sp_mpsc_streambuffer
+typedef struct __attribute__((aligned(16))) sp_mpsc_streambuffer_t
 {
     safe_buffer_t *buffer;
 
@@ -25,22 +25,22 @@ typedef struct __attribute__((aligned(16))) sp_mpsc_streambuffer
     futex_t   futex_empty;
     futex_t   futex_full;
 
-} sp_mpsc_streambuffer;
+} sp_mpsc_streambuffer_t;
 
-bool sp_mpsc_sb_init(sp_mpsc_streambuffer *mpsc_sb, safe_buffer_t *safe_buffer);
+bool sp_mpsc_sb_init(sp_mpsc_streambuffer_t *mpsc_sb, safe_buffer_t *safe_buffer);
 
 bool sp_mpsc_sb_push(
-    sp_mpsc_streambuffer *sb,
+    sp_mpsc_streambuffer_t *sb,
     uint8_t *buff,
     size_t buff_size);
 
 bool sp_mpsc_sb_pop(
-    sp_mpsc_streambuffer *sb,
+    sp_mpsc_streambuffer_t *sb,
     uint8_t *buff,
     size_t buff_size);
 
-bool sp_mpsc_sb_peek(sp_mpsc_streambuffer *sb, uint8_t *buff, size_t buff_size);
-bool sp_mpsc_sb_advance(sp_mpsc_streambuffer *sb, size_t buff_size);
+bool sp_mpsc_sb_peek(sp_mpsc_streambuffer_t *sb, uint8_t *buff, size_t buff_size);
+bool sp_mpsc_sb_advance(sp_mpsc_streambuffer_t *sb, size_t buff_size);
 
 
 

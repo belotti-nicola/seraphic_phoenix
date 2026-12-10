@@ -32,5 +32,9 @@ int main(void)
 
     TRACE("Amalgamation version %s", sp_version());
 
+    sp_mpsc_streambuffer_t sbuf;
+
+    futex_t futex;
+
     return 0;
 }
